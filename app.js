@@ -84,12 +84,12 @@ const missions = [
 
 /* ---------- Données : les freelances ---------- */
 const freelances = [
-  { id: 1, nom: 'Sara El Amrani', metier: 'Développeuse Web', note: 4.9, avis: 32, categorie: 'Développement web', tags: ['React', 'Laravel', 'WordPress'] },
-  { id: 2, nom: 'Karim Haddad', metier: 'Designer', note: 4.8, avis: 21, categorie: 'Design graphique', tags: ['Photoshop', 'Illustrator', 'Branding'] },
-  { id: 3, nom: 'Lina Benali', metier: 'Développeuse', note: 4.8, avis: 18, categorie: 'Développement web', tags: ['JavaScript', 'PHP', 'MySQL'] },
-  { id: 4, nom: 'Yasmine El Fassi', metier: 'Rédactrice', note: 4.8, avis: 27, categorie: 'Rédaction et traduction', tags: ['Rédaction', 'SEO', 'Traduction'] },
-  { id: 5, nom: 'Omar Benjelloun', metier: 'Monteur vidéo', note: 4.7, avis: 15, categorie: 'Montage vidéo', tags: ['Premiere Pro', 'After Effects'] },
-  { id: 6, nom: 'Salma Idrissi', metier: 'Community manager', note: 4.9, avis: 24, categorie: 'Community management', tags: ['Instagram', 'TikTok', 'Contenu'] }
+  { id: 1, nom: 'Sara El Amrani', metier: 'Développeuse Web', note: 4.9, avis: 32, categorie: 'Développement web', tarif: 350, tags: ['React', 'Laravel', 'WordPress'], experiences: 'Développeuse web full-stack : création de sites vitrines WordPress, de boutiques e-commerce et d’applications web sur mesure (React, Laravel, MySQL). Plus de 30 projets réalisés pour des clients locaux et en ligne.' },
+  { id: 2, nom: 'Karim Haddad', metier: 'Designer', note: 4.8, avis: 21, categorie: 'Design graphique', tarif: 300, tags: ['Photoshop', 'Illustrator', 'Branding'], experiences: 'Designer graphique spécialisé en identité visuelle : logos, chartes graphiques et supports print et digitaux pour startups et PME.' },
+  { id: 3, nom: 'Lina Benali', metier: 'Développeuse', note: 4.8, avis: 18, categorie: 'Développement web', tarif: 320, tags: ['JavaScript', 'PHP', 'MySQL'], experiences: 'Développeuse web : sites dynamiques en JavaScript, PHP et MySQL, intégration d’API et optimisation des performances.' },
+  { id: 4, nom: 'Yasmine El Fassi', metier: 'Rédactrice', note: 4.8, avis: 27, categorie: 'Rédaction et traduction', tarif: 200, tags: ['Rédaction', 'SEO', 'Traduction'], experiences: 'Rédactrice et traductrice : articles de blog optimisés SEO, contenus web et traductions français, anglais et arabe.' },
+  { id: 5, nom: 'Omar Benjelloun', metier: 'Monteur vidéo', note: 4.7, avis: 15, categorie: 'Montage vidéo', tarif: 280, tags: ['Premiere Pro', 'After Effects'], experiences: 'Monteur vidéo : vidéos promotionnelles, contenus pour les réseaux sociaux et motion design sous Premiere Pro et After Effects.' },
+  { id: 6, nom: 'Salma Idrissi', metier: 'Community manager', note: 4.9, avis: 24, categorie: 'Community management', tarif: 220, tags: ['Instagram', 'TikTok', 'Contenu'], experiences: 'Community manager : gestion de pages Instagram et TikTok, calendriers de contenu et campagnes d’engagement.' }
 ];
 
 /* ---------- Données : les candidatures reçues (vue Client) ---------- */
@@ -116,7 +116,18 @@ const etat = {
 };
 
 /* Vues qui affichent la barre de navigation basse */
-const VUES_AVEC_NAV = ['missions', 'detail', 'postuler', 'publier', 'recherche', 'profil', 'candidatures', 'messages', 'evaluation', 'envoye'];
+const VUES_AVEC_NAV = ['missions', 'detail', 'postuler', 'publier', 'recherche', 'profil', 'profil-client', 'modifier-profil', 'candidatures', 'messages', 'evaluation', 'envoye'];
+
+/* ---------- Données : le profil Client (Sophie Martin) ---------- */
+const profilClient = {
+  nom: 'Sophie Martin',
+  entreprise: 'Boutique de cosmétiques',
+  secteur: 'Cosmétiques naturels'
+};
+
+/* Missions publiées par l'utilisateur via la vue « Publier une mission » :
+   elles s'ajoutent à la liste « Mes missions » du profil Client. */
+const missionsClient = [];
 
 /* ---------- Navigation entre les vues ---------- */
 function afficherVue(nom) {
@@ -343,7 +354,7 @@ document.getElementById('form-publier').addEventListener('submit', function (e) 
     return;
   }
   erreur.textContent = '';
-  missions.unshift({
+  const nouvelleMission = {
     id: Date.now(),
     titre: titre,
     client: etat.nomUtilisateur === 'Sara' ? 'Sara El Amrani' : etat.nomUtilisateur,
@@ -353,7 +364,11 @@ document.getElementById('form-publier').addEventListener('submit', function (e) 
     categorie: categorie,
     tags: [categorie],
     description: description
-  });
+  };
+  missions.unshift(nouvelleMission);
+  /* La mission publiée apparaît aussi dans « Mes missions » du profil Client */
+  missionsClient.push(nouvelleMission);
+  afficherMissionsClient();
   e.target.reset();
   etat.categoriePublier = null;
   afficherChipsPublier();
@@ -422,9 +437,10 @@ function ouvrirProfil(id) {
   const c = document.getElementById('profil-content');
   c.innerHTML =
     '<div class="profil-head"><div class="avatar big"></div><h2 style="color:#fff"></h2>' +
-    '<p class="muted metier"></p><p class="stars-line"></p>' +
+    '<p class="muted metier"></p><p class="stars-line"></p><p class="tarif-line"></p>' +
     '<button class="btn btn-primary" type="button" id="btn-contacter" style="max-width:240px;margin:14px auto 0">Contacter</button></div>' +
     '<h3>Compétences</h3><div class="tags competences"></div>' +
+    '<div class="bloc-experiences"><h3>Expériences</h3><p class="experiences-text"></p></div>' +
     '<h3>Portfolio</h3><div class="portfolio">' +
     PORTFOLIO.map(function (p, i) {
       return '<button type="button" class="thumb" data-index="' + i + '"><img src="' + p.img + '" alt="' + p.titre + '"><span>' + p.titre + '</span></button>';
@@ -432,11 +448,18 @@ function ouvrirProfil(id) {
     '<h3>Avis clients</h3>' +
     '<div class="card"><p class="stars-line">★★★★★</p><p>« Très professionnelle, travail soigné et livré dans les délais. Je recommande ! »</p><p class="client-line">— Sophie Martin, cliente</p></div>' +
     '<div class="card"><p class="stars-line">★★★★★</p><p>« Communication facile et résultat au-dessus de nos attentes. »</p><p class="client-line">— Adam Cherif, client</p></div>' +
-    '<button class="btn btn-outline" type="button" id="btn-vers-eval">Évaluer ce freelancer</button>';
+    '<button class="btn btn-outline" type="button" id="btn-vers-eval">Évaluer ce freelancer</button>' +
+    '<button class="btn btn-dark" type="button" id="btn-modifier-profil">Modifier le profil</button>';
   c.querySelector('.avatar').textContent = initiales(f.nom);
   c.querySelector('h2').textContent = f.nom;
   c.querySelector('.metier').textContent = f.metier;
   c.querySelector('.stars-line').textContent = etoiles(f.note) + ' (' + f.avis + ' avis)';
+  const tarifLigne = c.querySelector('.tarif-line');
+  if (f.tarif) tarifLigne.textContent = '💶 ' + f.tarif + ' € / jour';
+  else tarifLigne.style.display = 'none';
+  const blocExp = c.querySelector('.bloc-experiences');
+  if (f.experiences) blocExp.querySelector('.experiences-text').textContent = f.experiences;
+  else blocExp.style.display = 'none';
   const comp = c.querySelector('.competences');
   f.tags.forEach(function (t) {
     const s = document.createElement('span');
@@ -451,8 +474,174 @@ function ouvrirProfil(id) {
   });
   document.getElementById('btn-contacter').addEventListener('click', function () { afficherVue('messages'); });
   document.getElementById('btn-vers-eval').addEventListener('click', function () { afficherVue('evaluation'); });
+  document.getElementById('btn-modifier-profil').addEventListener('click', function () { ouvrirModifierProfil('freelancer'); });
   afficherVue('profil');
 }
+
+/* ============================================================
+   VUE PROFIL CLIENT
+   Profil de Sophie Martin (cliente) : bandeau d'en-tête,
+   ses missions (les deux de démonstration + celles publiées
+   via « Publier une mission ») et accès directs aux
+   candidatures reçues, à la publication et à l'édition du
+   profil (mode Client du formulaire « Modifier mon profil »).
+   L'interrupteur Freelancer / Client, en haut des deux vues
+   profil, navigue simplement entre les deux (data-nav).
+   ============================================================ */
+function afficherProfilClient() {
+  document.getElementById('client-nom').textContent = profilClient.nom;
+  document.getElementById('client-entreprise').textContent =
+    'Cliente' + (profilClient.entreprise ? ' — ' + profilClient.entreprise : '');
+  document.getElementById('client-secteur').textContent = profilClient.secteur || '';
+  document.getElementById('client-avatar').textContent =
+    (profilClient.nom.trim().charAt(0) || 'S').toUpperCase();
+}
+
+/* Ajoute, sous les deux missions de démonstration, les missions
+   publiées par l'utilisateur (statut « En cours ») */
+function afficherMissionsClient() {
+  const conteneur = document.getElementById('client-missions-publiees');
+  if (!conteneur) return;
+  conteneur.innerHTML = '';
+  missionsClient.forEach(function (m) {
+    const ligne = document.createElement('div');
+    ligne.className = 'card mission-row';
+    ligne.innerHTML =
+      '<div><h4></h4><p class="client-line"></p></div>' +
+      '<span class="status">En cours</span>';
+    ligne.querySelector('h4').textContent = m.titre;
+    ligne.querySelector('.client-line').textContent = 'Budget : ' + m.budget + ' € • Délai : ' + m.delai;
+    conteneur.appendChild(ligne);
+  });
+}
+
+document.getElementById('btn-modifier-profil-client').addEventListener('click', function () { ouvrirModifierProfil('client'); });
+
+/* ============================================================
+   VUE MODIFIER MON PROFIL
+   Formulaire d'édition, en deux modes :
+   — Freelancer (défaut) : nom, métier, tarif, compétences
+     (ajout / retrait) et expériences du profil affiché
+     (par défaut celui de Sara El Amrani).
+   — Client : nom, entreprise et secteur d'activité de
+     Sophie Martin ; les champs freelancer sont masqués.
+   « Enregistrer » écrit dans les données, réaffiche le
+   profil mis à jour et confirme par un toast + des confettis.
+   ============================================================ */
+let competencesEnEdition = [];
+
+/* Mode d'édition du formulaire : 'freelancer' (défaut) ou 'client'.
+   En mode client, la classe .mode-client sur la vue masque les
+   champs propres au freelancer (métier, tarif, compétences,
+   expériences) et affiche Entreprise + Secteur d'activité. */
+let modeEditionProfil = 'freelancer';
+
+/* Ouvre le formulaire, pré-rempli depuis le profil courant
+   (le freelance affiché, ou le profil Client en mode client) */
+function ouvrirModifierProfil(mode) {
+  modeEditionProfil = (mode === 'client') ? 'client' : 'freelancer';
+  const vue = document.getElementById('view-modifier-profil');
+  vue.classList.toggle('mode-client', modeEditionProfil === 'client');
+  /* Le lien « Retour » ramène vers le profil d'où l'on vient */
+  vue.querySelector('.back-link').setAttribute('data-nav',
+    modeEditionProfil === 'client' ? 'profil-client' : 'profil');
+  document.getElementById('mod-error').textContent = '';
+  if (modeEditionProfil === 'client') {
+    document.getElementById('mod-sous-titre').textContent =
+      'Mettez à jour vos informations et celles de votre entreprise';
+    document.getElementById('mod-nom').value = profilClient.nom;
+    document.getElementById('mod-entreprise').value = profilClient.entreprise;
+    document.getElementById('mod-secteur').value = profilClient.secteur;
+  } else {
+    const f = etat.freelanceOuvert || freelances[0];
+    if (!f) return;
+    etat.freelanceOuvert = f;
+    document.getElementById('mod-sous-titre').textContent =
+      'Mettez à jour vos informations, vos compétences et vos expériences';
+    document.getElementById('mod-nom').value = f.nom;
+    document.getElementById('mod-metier').value = f.metier;
+    document.getElementById('mod-tarif').value = (f.tarif != null ? f.tarif : '');
+    document.getElementById('mod-experiences').value = f.experiences || '';
+    document.getElementById('mod-nouvelle-competence').value = '';
+    competencesEnEdition = f.tags.slice();
+    afficherCompetencesEdition();
+  }
+  afficherVue('modifier-profil');
+}
+
+/* Affiche les pastilles de compétences éditables (avec un × pour retirer) */
+function afficherCompetencesEdition() {
+  const conteneur = document.getElementById('mod-competences');
+  conteneur.innerHTML = '';
+  competencesEnEdition.forEach(function (comp, i) {
+    const s = document.createElement('span');
+    s.className = 'tag tag-editable';
+    s.appendChild(document.createTextNode(comp + ' '));
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'tag-remove';
+    x.textContent = '×';
+    x.setAttribute('aria-label', 'Retirer la compétence ' + comp);
+    x.addEventListener('click', function () {
+      competencesEnEdition.splice(i, 1);
+      afficherCompetencesEdition();
+    });
+    s.appendChild(x);
+    conteneur.appendChild(s);
+  });
+}
+
+/* Ajoute la compétence saisie (sans doublon) à la liste en cours d'édition */
+function ajouterCompetenceEdition() {
+  const champ = document.getElementById('mod-nouvelle-competence');
+  const valeur = champ.value.trim();
+  if (!valeur) return;
+  const existe = competencesEnEdition.some(function (c) { return c.toLowerCase() === valeur.toLowerCase(); });
+  if (!existe) competencesEnEdition.push(valeur);
+  champ.value = '';
+  champ.focus();
+  afficherCompetencesEdition();
+}
+document.getElementById('btn-ajouter-competence').addEventListener('click', ajouterCompetenceEdition);
+document.getElementById('mod-nouvelle-competence').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') { e.preventDefault(); ajouterCompetenceEdition(); }
+});
+
+document.getElementById('form-modifier-profil').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const nom = document.getElementById('mod-nom').value.trim();
+  const erreur = document.getElementById('mod-error');
+  if (!nom) {
+    erreur.textContent = 'Le nom complet ne peut pas être vide.';
+    return;
+  }
+  erreur.textContent = '';
+  /* Mode Client : on met à jour le profil de Sophie Martin et on
+     retourne à la vue Profil Client */
+  if (modeEditionProfil === 'client') {
+    profilClient.nom = nom;
+    profilClient.entreprise = document.getElementById('mod-entreprise').value.trim();
+    profilClient.secteur = document.getElementById('mod-secteur').value.trim();
+    afficherProfilClient();
+    afficherVue('profil-client');
+    lancerConfetti();
+    afficherToast('Profil mis à jour ✔');
+    return;
+  }
+  const f = etat.freelanceOuvert || freelances[0];
+  if (!f) return;
+  f.nom = nom;
+  const metier = document.getElementById('mod-metier').value.trim();
+  if (metier) f.metier = metier;
+  const tarif = document.getElementById('mod-tarif').value.trim();
+  f.tarif = (tarif === '' ? null : Number(tarif));
+  f.tags = competencesEnEdition.slice();
+  f.experiences = document.getElementById('mod-experiences').value.trim();
+  afficherFreelances();   /* la liste de la vue Recherche reflète aussi les changements */
+  ouvrirProfil(f.id);     /* réaffiche le profil mis à jour (et y navigue) */
+  lancerConfetti();
+  afficherToast('Profil mis à jour ✔');
+});
 
 /* ============================================================
    VUE CANDIDATURES REÇUES (espace Client)
@@ -580,6 +769,8 @@ afficherMissions();
 afficherChipsPublier();
 afficherFreelances();
 afficherCandidatures();
+afficherProfilClient();
+afficherMissionsClient();
 afficherVue('bienvenue');
 
 /* ============================================================

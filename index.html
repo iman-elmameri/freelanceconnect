@@ -234,7 +234,84 @@
   <section class="view" id="view-profil">
     <div class="view-body">
       <button class="back-link" data-nav="recherche">‹ Retour</button>
+      <div class="switch-profil" role="group" aria-label="Type de profil">
+        <button type="button" class="active" data-nav="profil">Freelancer</button>
+        <button type="button" data-nav="profil-client">Client</button>
+      </div>
       <div id="profil-content"></div>
+    </div>
+  </section>
+
+  <!-- ============ VUE : PROFIL CLIENT ============ -->
+  <section class="view" id="view-profil-client">
+    <div class="view-body">
+      <button class="back-link" data-nav="missions">‹ Retour</button>
+      <div class="switch-profil" role="group" aria-label="Type de profil">
+        <button type="button" data-nav="profil">Freelancer</button>
+        <button type="button" class="active" data-nav="profil-client">Client</button>
+      </div>
+      <div class="profil-head">
+        <div class="avatar big" id="client-avatar">S</div>
+        <h2 style="color:#fff" id="client-nom">Sophie Martin</h2>
+        <p class="muted" id="client-entreprise">Cliente — Boutique de cosmétiques</p>
+        <p class="muted" id="client-secteur">Cosmétiques naturels</p>
+      </div>
+      <h3>Mes missions</h3>
+      <div class="card mission-row">
+        <div>
+          <h4>Créer un site e-commerce</h4>
+          <p class="client-line">Budget : 800 € • Délai : 2 semaines</p>
+        </div>
+        <span class="status">En cours</span>
+      </div>
+      <div class="card mission-row">
+        <div>
+          <h4>Logo pour startup</h4>
+          <p class="client-line">Budget : 350 € • Délai : 2 semaines</p>
+        </div>
+        <span class="status ok">Terminée</span>
+      </div>
+      <div id="client-missions-publiees"></div>
+      <button class="btn btn-primary" data-nav="candidatures">Candidatures reçues</button>
+      <button class="btn btn-dark" data-nav="publier">Publier une mission</button>
+      <button class="btn btn-outline" type="button" id="btn-modifier-profil-client">Modifier le profil</button>
+    </div>
+  </section>
+
+  <!-- ============ VUE : MODIFIER MON PROFIL ============ -->
+  <section class="view" id="view-modifier-profil">
+    <div class="view-body">
+      <button class="back-link" data-nav="profil">‹ Retour</button>
+      <h2>Modifier mon profil</h2>
+      <p class="subtitle" id="mod-sous-titre">Mettez à jour vos informations, vos compétences et vos expériences</p>
+      <form id="form-modifier-profil" novalidate>
+        <label>Nom complet
+          <input type="text" id="mod-nom" placeholder="Ex : Sara El Amrani" autocomplete="name">
+        </label>
+        <label class="champ-client">Entreprise
+          <input type="text" id="mod-entreprise" placeholder="Ex : Boutique de cosmétiques">
+        </label>
+        <label class="champ-client">Secteur d'activité
+          <input type="text" id="mod-secteur" placeholder="Ex : Cosmétiques naturels">
+        </label>
+        <label class="champ-freelance">Titre / métier
+          <input type="text" id="mod-metier" placeholder="Ex : Développeuse Web">
+        </label>
+        <label class="champ-freelance">Tarif (€ / jour)
+          <input type="number" id="mod-tarif" min="0" placeholder="Ex : 350">
+        </label>
+        <span class="label-like champ-freelance">Compétences</span>
+        <div class="tags champ-freelance" id="mod-competences"></div>
+        <div class="add-row champ-freelance">
+          <input type="text" id="mod-nouvelle-competence" placeholder="Ajouter une compétence...">
+          <button class="btn btn-outline small" type="button" id="btn-ajouter-competence">Ajouter</button>
+        </div>
+        <label class="champ-freelance">Expériences
+          <textarea id="mod-experiences" rows="5" placeholder="Décrivez vos expériences..."></textarea>
+        </label>
+        <p class="form-error" id="mod-error"></p>
+        <button class="btn btn-primary" type="submit">Enregistrer</button>
+      </form>
     </div>
   </section>
 

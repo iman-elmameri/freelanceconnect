@@ -668,3 +668,64 @@ textarea { resize: vertical; }
   color: #fff;
 }
 .reset-btn:hover { filter: brightness(1.07); }
+
+/* ============================================================
+   VUE MODIFIER MON PROFIL
+   Formulaire d'édition du profil : colonne centrée comme
+   les autres formulaires, compétences modifiables
+   (pastilles avec un × pour retirer), ligne d'ajout de
+   compétence, bloc « Expériences » et tarif du profil.
+   ============================================================ */
+#view-modifier-profil .view-body { max-width: 640px; margin: 0 auto; }
+.tag-editable { display: inline-flex; align-items: center; gap: 6px; padding-right: 5px; }
+.tag-remove {
+  border: none; background: rgba(11, 42, 74, 0.14); color: var(--turquoise-dark);
+  width: 18px; height: 18px; border-radius: 50%; padding: 0;
+  font-size: 0.85rem; font-weight: 800; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.tag-remove:hover { background: #C0392B; color: #fff; }
+.add-row { display: flex; gap: 8px; margin-top: 10px; }
+.add-row input { flex: 1; margin-top: 0; }
+.add-row .btn { margin: 0; white-space: nowrap; }
+.experiences-text { line-height: 1.55; white-space: pre-line; }
+.profil-head .tarif-line { margin-top: 6px; font-weight: 700; color: #7FE3C0; }
+
+/* ============================================================
+   PROFIL CLIENT + SÉLECTEUR DE PROFIL
+   Interrupteur segmenté Freelancer / Client en haut des deux
+   vues profil (pastilles .switch-profil), lignes « Mes
+   missions » du profil Client, et mode Client du formulaire
+   « Modifier mon profil » : les champs .champ-client sont
+   masqués par défaut, les champs .champ-freelance le sont
+   quand la vue porte la classe .mode-client (posée par app.js).
+   ============================================================ */
+.switch-profil {
+  display: flex; gap: 6px;
+  background: #E4EBF1; border-radius: 999px;
+  padding: 5px; margin-bottom: 16px;
+}
+.switch-profil button {
+  flex: 1; border: none; background: transparent; cursor: pointer;
+  padding: 9px 12px; border-radius: 999px;
+  font: inherit; font-weight: 700; font-size: 0.95rem; color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.switch-profil button:hover { color: var(--navy); }
+.switch-profil button.active {
+  background: var(--navy); color: #fff;
+  box-shadow: 0 4px 12px rgba(11, 42, 74, 0.3);
+}
+
+/* Profil Client : colonne centrée, bandeau repris de .profil-head */
+#view-profil-client .view-body { max-width: 860px; margin: 0 auto; }
+#view-profil-client .profil-head .muted { margin-top: 3px; }
+.mission-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.mission-row .status { margin-top: 0; white-space: nowrap; }
+
+/* Mode Client du formulaire « Modifier mon profil » */
+#view-modifier-profil .champ-client { display: none; }
+#view-modifier-profil.mode-client .champ-client { display: block; }
+#view-modifier-profil.mode-client .champ-freelance { display: none; }
