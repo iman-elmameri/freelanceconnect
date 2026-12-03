@@ -553,3 +553,118 @@ textarea { resize: vertical; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================
+   CONNEXION SOCIALE (Google / Apple / Facebook)
+   Fenêtre modale construite par app.js : fond assombri,
+   carte centrée propre à chaque fournisseur, état de
+   chargement « Connexion en cours... » avec un spinner.
+   ============================================================ */
+.social-overlay {
+  position: fixed; inset: 0; z-index: 280;
+  background: rgba(7, 30, 54, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.social-overlay[hidden] { display: none; }
+.social-modal {
+  position: relative;
+  width: 100%; max-width: 400px;
+  background: #fff; color: var(--text);
+  border-radius: 20px;
+  padding: 30px 26px 26px;
+  box-shadow: 0 24px 60px rgba(7, 30, 54, 0.35);
+  text-align: center;
+  animation: socialIn 0.25s ease;
+}
+@keyframes socialIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.social-close {
+  position: absolute; top: 10px; right: 10px; z-index: 1;
+  width: 34px; height: 34px; border: none; border-radius: 50%;
+  background: rgba(11, 42, 74, 0.06); color: var(--navy);
+  font-size: 0.95rem; line-height: 1; cursor: pointer;
+}
+.social-close:hover { background: rgba(11, 42, 74, 0.13); }
+.social-head { display: flex; justify-content: center; }
+.social-title { font-size: 1.35rem; color: var(--navy); margin: 14px 0 6px; }
+.social-subtitle { color: var(--muted); font-size: 0.95rem; }
+.social-note { margin-top: 16px; font-size: 0.8rem; color: var(--muted); }
+.social-text { color: var(--text); font-size: 0.98rem; }
+.social-btn {
+  display: block; width: 100%; margin-top: 18px;
+  padding: 13px 18px; border: none; border-radius: 999px;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+
+/* --- Google : carte blanche, compte proposé --- */
+.social-account {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; margin-top: 20px; padding: 10px 14px;
+  background: #fff; border: 1px solid var(--border); border-radius: 999px;
+  font: inherit; text-align: left; cursor: pointer;
+}
+.social-account:hover { background: var(--bg); border-color: var(--turquoise); }
+.social-avatar {
+  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--navy); color: #fff; font-weight: 700; font-size: 1.05rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.social-account-info { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.social-account-info strong { color: var(--text); }
+.social-account-info small { color: var(--muted); }
+
+/* --- Apple : carte sombre --- */
+.social-modal.social-apple { background: #000; color: #fff; }
+.social-apple .social-title { color: #fff; }
+.social-apple .social-subtitle { color: rgba(255, 255, 255, 0.65); }
+.social-apple .social-close { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.social-apple .social-close:hover { background: rgba(255, 255, 255, 0.24); }
+.social-btn-apple { background: #fff; color: #000; }
+.social-btn-apple:hover { background: rgba(255, 255, 255, 0.85); }
+
+/* --- Facebook : carte blanche à bandeau bleu #1877F2 --- */
+.social-modal.social-facebook { padding: 0; overflow: hidden; }
+.social-fb-head {
+  background: #1877F2; color: #fff;
+  font-size: 1.55rem; font-weight: 700; letter-spacing: -0.5px;
+  padding: 20px 16px;
+}
+.social-facebook .social-close { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.social-facebook .social-close:hover { background: rgba(255, 255, 255, 0.3); }
+.social-fb-body { padding: 22px 24px 26px; }
+.social-fb-body .social-btn { margin-top: 14px; }
+.social-btn-fb { background: #1877F2; color: #fff; }
+.social-btn-fb:hover { background: #1466D6; }
+
+/* --- État de chargement --- */
+.social-loading { padding: 28px 0 20px; }
+.social-loading p { color: var(--muted); font-weight: 600; }
+.social-spinner {
+  display: block; width: 38px; height: 38px; margin: 0 auto 14px;
+  border-radius: 50%;
+  border: 4px solid rgba(11, 42, 74, 0.15);
+  border-top-color: var(--turquoise);
+  animation: socialSpin 0.8s linear infinite;
+}
+.social-apple .social-spinner { border-color: rgba(255, 255, 255, 0.25); border-top-color: #fff; }
+.social-apple .social-loading p { color: rgba(255, 255, 255, 0.75); }
+@keyframes socialSpin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   CORRECTIFS « TOUT DOIT FONCTIONNER »
+   Cloche notifications cliquable (écran Missions), cartes
+   freelances entièrement cliquables (vue Recherche) et
+   fenêtre « Mot de passe oublié » construite par app.js
+   (structure .social-overlay / .social-modal réutilisée).
+   ============================================================ */
+.bell { cursor: pointer; }
+#liste-freelances .card { cursor: pointer; }
+.reset-form { text-align: left; margin-top: 6px; }
+.reset-btn {
+  background: linear-gradient(120deg, var(--turquoise), var(--turquoise-dark));
+  color: #fff;
+}
+.reset-btn:hover { filter: brightness(1.07); }

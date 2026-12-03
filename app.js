@@ -403,7 +403,9 @@ function afficherFreelances() {
       const s = document.createElement('span');
       s.className = 'tag'; s.textContent = t; tags.appendChild(s);
     });
-    carte.querySelector('button').addEventListener('click', function () { ouvrirProfil(f.id); });
+    carte.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); ouvrirProfil(f.id); });
+    /* Toute la carte est cliquable, comme les cartes missions */
+    carte.addEventListener('click', function () { ouvrirProfil(f.id); });
     conteneur.appendChild(carte);
   });
 }
@@ -570,7 +572,7 @@ document.getElementById('form-connexion').addEventListener('submit', function (e
 });
 document.getElementById('mdp-oublie').addEventListener('click', function (e) {
   e.preventDefault();
-  alert('Démo : un lien de réinitialisation serait envoyé à votre adresse e-mail.');
+  ouvrirModaleReset();
 });
 
 /* ---------- Initialisation ---------- */
@@ -727,3 +729,222 @@ function afficherToast(message) {
 
 /* Lancement de l'effet machine à écrire au chargement */
 demarrerSaisie();
+
+/* ============================================================
+   CONNEXION SOCIALE : Google, Apple, Facebook
+   Les boutons « Ou continuer avec » de l'écran Bienvenue
+   ouvrent une fenêtre de connexion simulée, propre à chaque
+   fournisseur. La fenêtre est construite entièrement ici,
+   en JavaScript : les fichiers HTML ne changent pas, et les
+   deux versions du site (site + application) en profitent.
+   ============================================================ */
+
+/* Le « G » multicolore de Google (SVG) */
+var LOGO_GOOGLE =
+  '<svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">' +
+  '<path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/>' +
+  '<path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>' +
+  '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>' +
+  '<path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+
+/* La pomme d'Apple (SVG, blanche sur la carte sombre) */
+var LOGO_APPLE =
+  '<svg viewBox="0 0 384 512" width="34" height="34" fill="#FFFFFF" aria-hidden="true">' +
+  '<path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
+
+/* Contenu de la fenêtre, selon le fournisseur choisi */
+function contenuSocialGoogle() {
+  return '<div class="social-head">' + LOGO_GOOGLE + '</div>' +
+    '<h3 class="social-title">Connexion</h3>' +
+    '<p class="social-subtitle">Continuer vers <strong>FreelanceConnect</strong></p>' +
+    '<button class="social-account" type="button" data-social-action="go">' +
+      '<span class="social-avatar">I</span>' +
+      '<span class="social-account-info"><strong>Iman Elmameri</strong><small>imanelmameri@gmail.com</small></span>' +
+    '</button>' +
+    '<p class="social-note">Pour continuer, Google partagera votre nom et votre adresse e-mail avec FreelanceConnect.</p>';
+}
+function contenuSocialApple() {
+  return '<div class="social-head">' + LOGO_APPLE + '</div>' +
+    '<h3 class="social-title">Se connecter avec Apple</h3>' +
+    '<p class="social-subtitle">Utilisez votre identifiant Apple pour continuer vers FreelanceConnect.</p>' +
+    '<button class="social-btn social-btn-apple" type="button" data-social-action="go">Continuer avec l\u2019identifiant Apple</button>';
+}
+function contenuSocialFacebook() {
+  return '<div class="social-fb-head">Facebook</div>' +
+    '<div class="social-fb-body">' +
+      '<p class="social-text">FreelanceConnect recevra votre nom et votre adresse e-mail.</p>' +
+      '<button class="social-btn social-btn-fb" type="button" data-social-action="go">Continuer en tant qu\u2019Iman</button>' +
+    '</div>';
+}
+
+var FOURNISSEURS_SOCIAUX = {
+  google:   { nom: 'Google',   classe: 'social-google',   contenu: contenuSocialGoogle },
+  apple:    { nom: 'Apple',    classe: 'social-apple',    contenu: contenuSocialApple },
+  facebook: { nom: 'Facebook', classe: 'social-facebook', contenu: contenuSocialFacebook }
+};
+var fournisseurSocialActuel = null;
+var modaleSociale = null;         /* l'élément de la fenêtre (créé une seule fois) */
+var delaiConnexionSociale = null; /* le minuteur de l'état « Connexion en cours... » */
+
+/* Construit la fenêtre (une seule fois) et la branche : croix + clic sur le fond */
+function construireModaleSociale() {
+  if (modaleSociale) return modaleSociale;
+  var overlay = document.createElement('div');
+  overlay.className = 'social-overlay';
+  overlay.id = 'social-overlay';
+  overlay.hidden = true;
+  overlay.innerHTML =
+    '<div class="social-modal" role="dialog" aria-modal="true" aria-label="Connexion avec un réseau social">' +
+      '<button class="social-close" type="button" aria-label="Fermer">✕</button>' +
+      '<div class="social-content"></div>' +
+    '</div>';
+  document.body.appendChild(overlay);
+  overlay.querySelector('.social-close').addEventListener('click', fermerModaleSociale);
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) fermerModaleSociale();
+  });
+  modaleSociale = overlay;
+  return overlay;
+}
+
+/* Ouvre la fenêtre du fournisseur choisi (google / apple / facebook) */
+function ouvrirModaleSociale(cle) {
+  var f = FOURNISSEURS_SOCIAUX[cle];
+  if (!f) return;
+  fournisseurSocialActuel = f;
+  var overlay = construireModaleSociale();
+  overlay.querySelector('.social-modal').className = 'social-modal ' + f.classe;
+  var contenu = overlay.querySelector('.social-content');
+  contenu.innerHTML = f.contenu();
+  var bouton = contenu.querySelector('[data-social-action="go"]');
+  if (bouton) bouton.addEventListener('click', demarrerConnexionSociale);
+  overlay.hidden = false;
+}
+
+/* Étape « Connexion en cours... » (~1 seconde), puis entrée dans l'application */
+function demarrerConnexionSociale() {
+  var overlay = construireModaleSociale();
+  overlay.querySelector('.social-content').innerHTML =
+    '<div class="social-loading"><span class="social-spinner"></span><p>Connexion en cours...</p></div>';
+  if (delaiConnexionSociale) clearTimeout(delaiConnexionSociale);
+  delaiConnexionSociale = setTimeout(function () {
+    delaiConnexionSociale = null;
+    var nom = fournisseurSocialActuel ? fournisseurSocialActuel.nom : '';
+    fermerModaleSociale();
+    /* entrerDansApp met à jour le « Bonjour, ... » et affiche les missions */
+    entrerDansApp('Iman Elmameri');
+    lancerConfetti();
+    afficherToast('Connectée avec ' + nom + ' ✔');
+  }, 1000);
+}
+
+/* Ferme la fenêtre (croix, clic sur le fond, touche Échap) sans se connecter */
+function fermerModaleSociale() {
+  if (delaiConnexionSociale) {
+    clearTimeout(delaiConnexionSociale);
+    delaiConnexionSociale = null;
+  }
+  if (modaleSociale) modaleSociale.hidden = true;
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && modaleSociale && !modaleSociale.hidden) fermerModaleSociale();
+});
+
+/* Clic délégué sur les boutons Google / Apple / Facebook de l'écran Bienvenue */
+var rangeeSociale = document.querySelector('#view-bienvenue .social-row');
+if (rangeeSociale) {
+  rangeeSociale.addEventListener('click', function (e) {
+    var bouton = e.target.closest ? e.target.closest('.btn-social') : null;
+    if (!bouton) return;
+    ouvrirModaleSociale(bouton.textContent.trim().toLowerCase());
+  });
+}
+
+/* ============================================================
+   MOT DE PASSE OUBLIÉ
+   Le lien « Mot de passe oublié ? » de l'écran Connexion
+   ouvre une petite fenêtre (construite ici, en JavaScript,
+   sur le même principe que la connexion sociale) : un champ
+   e-mail et un bouton « Envoyer le lien ». À l'envoi, la
+   fenêtre se ferme et un toast confirme l'envoi du lien
+   de réinitialisation. Fermeture : croix, clic sur le fond,
+   touche Échap.
+   ============================================================ */
+var modaleReset = null;
+
+function construireModaleReset() {
+  if (modaleReset) return modaleReset;
+  var overlay = document.createElement('div');
+  overlay.className = 'social-overlay';
+  overlay.id = 'reset-overlay';
+  overlay.hidden = true;
+  overlay.innerHTML =
+    '<div class="social-modal" role="dialog" aria-modal="true" aria-label="Mot de passe oublié">' +
+      '<button class="social-close" type="button" aria-label="Fermer">✕</button>' +
+      '<h3 class="social-title">Mot de passe oublié</h3>' +
+      '<p class="social-subtitle">Entrez votre adresse e-mail : nous vous enverrons un lien pour réinitialiser votre mot de passe.</p>' +
+      '<form class="reset-form" novalidate>' +
+        '<label>Adresse e-mail' +
+          '<input type="email" id="reset-email" placeholder="vous@exemple.com" autocomplete="email">' +
+        '</label>' +
+        '<p class="form-error" id="reset-error"></p>' +
+        '<button class="social-btn reset-btn" type="submit">Envoyer le lien</button>' +
+      '</form>' +
+    '</div>';
+  document.body.appendChild(overlay);
+  overlay.querySelector('.social-close').addEventListener('click', fermerModaleReset);
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) fermerModaleReset();
+  });
+  overlay.querySelector('.reset-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('reset-email').value.trim();
+    var erreur = document.getElementById('reset-error');
+    if (!email || email.indexOf('@') === -1) {
+      erreur.textContent = 'Merci d’entrer une adresse e-mail valide.';
+      return;
+    }
+    erreur.textContent = '';
+    fermerModaleReset();
+    afficherToast('Lien de réinitialisation envoyé à votre adresse e-mail ✔');
+  });
+  modaleReset = overlay;
+  return overlay;
+}
+
+function ouvrirModaleReset() {
+  var overlay = construireModaleReset();
+  /* Pré-remplit avec l'e-mail déjà saisi sur l'écran Connexion */
+  var saisie = document.getElementById('conn-email');
+  var champ = document.getElementById('reset-email');
+  if (saisie && champ && saisie.value.trim()) champ.value = saisie.value.trim();
+  document.getElementById('reset-error').textContent = '';
+  overlay.hidden = false;
+  if (champ) champ.focus();
+}
+
+function fermerModaleReset() {
+  if (modaleReset) modaleReset.hidden = true;
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && modaleReset && !modaleReset.hidden) fermerModaleReset();
+});
+
+/* ============================================================
+   CLOCHE « NOTIFICATIONS » (écran Missions)
+   L'icône 🔔 à côté du « Bonjour » est cliquable : elle
+   annonce le nombre de candidatures encore en attente.
+   ============================================================ */
+var clocheNotifications = document.querySelector('.bell');
+if (clocheNotifications) {
+  clocheNotifications.setAttribute('title', 'Notifications');
+  clocheNotifications.setAttribute('role', 'button');
+  clocheNotifications.addEventListener('click', function () {
+    var enAttente = candidatures.filter(function (c) { return c.statut === 'En attente'; }).length;
+    if (enAttente > 0) {
+      afficherToast('🔔 Vous avez ' + enAttente + ' candidature' + (enAttente > 1 ? 's' : '') + ' en attente');
+    } else {
+      afficherToast('🔔 Aucune nouvelle notification');
+    }
+  });
+}
