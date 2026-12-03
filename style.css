@@ -1,0 +1,385 @@
+/* ============================================================
+   FreelanceConnect — style.css
+   Charte : bleu nuit #0B2A4A, turquoise #17B8C4, fond clair,
+   cartes arrondies. Mise en page SITE PLEINE PAGE : barre de
+   navigation en haut, contenu large (max 1200px), grilles
+   responsives — une seule colonne sur petit écran.
+   ============================================================ */
+
+:root {
+  --navy: #0B2A4A;
+  --navy-dark: #071E36;
+  --turquoise: #17B8C4;
+  --turquoise-dark: #0E8C99;
+  --bg: #F4F7FA;
+  --card: #FFFFFF;
+  --border: #DCE5EC;
+  --text: #14304D;
+  --muted: #6B7F92;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* ---------- Conteneur du site : pleine largeur, max 1200px ---------- */
+.site {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--bg);
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Vues : une seule visible à la fois ---------- */
+.view { display: none; flex: 1; }
+.view.active { display: block; }
+.view-body { padding: 28px 24px 44px; }
+.center { text-align: center; }
+.center .btn { margin-left: auto; margin-right: auto; }
+
+/* Formulaires : colonne lisible centrée dans la page large */
+#view-inscription .view-body,
+#view-connexion .view-body,
+#view-postuler .view-body,
+#view-publier .view-body,
+#view-evaluation .view-body { max-width: 640px; margin: 0 auto; }
+
+/* Écrans centrés courts (bienvenue, confirmation) */
+#view-bienvenue .view-body,
+#view-envoye .view-body { max-width: 560px; margin: 0 auto; }
+
+h2 { font-size: 1.45rem; color: var(--navy); margin-bottom: 6px; }
+h3 { font-size: 1.08rem; color: var(--navy); margin: 14px 0 10px; }
+.subtitle { color: var(--muted); margin-bottom: 18px; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.empty { color: var(--muted); text-align: center; padding: 22px 0; }
+
+/* ---------- Barre de navigation principale (en haut) ---------- */
+.bottom-nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 6px;
+  background: var(--navy);
+  padding: 10px max(20px, calc((100% - 1200px) / 2 + 20px));
+  box-shadow: 0 2px 14px rgba(11, 42, 74, 0.28);
+}
+.bottom-nav[hidden] { display: none; }
+.nav-logo {
+  color: #fff; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.3px;
+  margin-right: auto; white-space: nowrap;
+}
+.nav-logo span { color: var(--turquoise); }
+.bottom-nav button {
+  background: none; border: none; cursor: pointer;
+  color: #BFE3EA; font-size: 0.92rem; font-weight: 600;
+  padding: 9px 14px; border-radius: 999px;
+  display: flex; align-items: center; gap: 7px; white-space: nowrap;
+}
+.bottom-nav button span { font-size: 1.05rem; }
+.bottom-nav button:hover { color: #fff; background: rgba(23, 184, 196, 0.15); }
+.bottom-nav button.active { color: #fff; background: rgba(23, 184, 196, 0.28); }
+
+/* ---------- Écran Bienvenue ---------- */
+.hero {
+  background: linear-gradient(150deg, var(--navy), var(--navy-dark) 70%);
+  color: #fff;
+  text-align: center;
+  padding: 46px 20px 38px;
+  border-radius: 0 0 28px 28px;
+}
+.logo-badge {
+  width: 74px; height: 74px; margin: 0 auto 14px;
+  border-radius: 22px;
+  background: linear-gradient(140deg, var(--turquoise), #2BD4C0);
+  color: #fff; font-size: 2.3rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 24px rgba(23, 184, 196, 0.45);
+}
+.logo-text { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.5px; }
+.logo-text span { color: var(--turquoise); }
+.tagline { color: #BFE3EA; margin-top: 6px; font-size: 0.95rem; letter-spacing: 1px; }
+.mini-logo { font-size: 1.25rem; font-weight: 800; color: var(--navy); margin-bottom: 16px; }
+.mini-logo span { color: var(--turquoise); }
+.ou { color: var(--muted); margin: 20px 0 12px; font-size: 0.9rem; }
+.social-row { display: flex; gap: 10px; }
+.btn-social {
+  flex: 1; padding: 13px 4px; border-radius: 14px;
+  background: #fff; border: 1.5px solid var(--border);
+  font-weight: 700; color: var(--navy); cursor: pointer; font-size: 0.92rem;
+}
+.btn-social:hover { border-color: var(--turquoise); }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: block; width: 100%;
+  padding: 14px 18px; margin: 10px 0;
+  border-radius: var(--radius); border: 2px solid transparent;
+  font-size: 1rem; font-weight: 700; cursor: pointer; text-align: center;
+}
+.btn-primary {
+  background: linear-gradient(120deg, var(--turquoise), var(--turquoise-dark));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(23, 184, 196, 0.35);
+}
+.btn-dark { background: var(--navy); color: #fff; }
+.btn-outline { background: #fff; border-color: var(--navy); color: var(--navy); }
+.btn.small { width: auto; padding: 10px 16px; margin: 0; font-size: 0.92rem; }
+.btn-row { display: flex; gap: 10px; }
+.btn-row .btn { flex: 1; }
+.back-link {
+  background: none; border: none; color: var(--turquoise-dark);
+  font-size: 0.98rem; font-weight: 700; cursor: pointer; padding: 0; margin-bottom: 14px;
+}
+.back-link.light { color: #fff; margin: 0; font-size: 1.3rem; }
+
+/* ---------- Formulaires ---------- */
+label, .label-like {
+  display: block; font-weight: 600; color: var(--navy);
+  font-size: 0.93rem; margin: 14px 0 0;
+}
+input, textarea, select {
+  width: 100%; margin-top: 6px;
+  padding: 13px 14px; font-size: 1rem; font-family: inherit; color: var(--text);
+  background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+  outline: none;
+}
+input:focus, textarea:focus { border-color: var(--turquoise); }
+textarea { resize: vertical; }
+.search { border-radius: 999px; padding-left: 18px; margin-top: 4px; }
+#view-missions .search, #view-recherche .search { max-width: 560px; }
+.form-error { color: #C0392B; font-size: 0.9rem; min-height: 1.1em; margin-top: 8px; }
+.success-msg { color: #1E8449; font-weight: 700; text-align: center; margin-top: 14px; }
+.forgot { text-align: right; margin-top: 8px; }
+.forgot a, .switch-line a { color: var(--turquoise-dark); font-weight: 700; text-decoration: none; }
+.switch-line { text-align: center; color: var(--muted); margin-top: 16px; font-size: 0.93rem; }
+
+/* ---------- Choix du rôle (Inscription) ---------- */
+.role-row { display: flex; gap: 10px; margin-bottom: 6px; }
+.role-card {
+  flex: 1; text-align: left; cursor: pointer;
+  background: #fff; border: 2px solid var(--border); border-radius: var(--radius);
+  padding: 14px;
+}
+.role-card strong { display: block; color: var(--navy); font-size: 1.02rem; }
+.role-card span { color: var(--muted); font-size: 0.85rem; }
+.role-card.selected {
+  border-color: var(--turquoise);
+  background: linear-gradient(150deg, rgba(23,184,196,0.12), rgba(23,184,196,0.03));
+}
+
+/* ---------- En-têtes et raccourcis ---------- */
+.head-row { display: flex; align-items: center; justify-content: space-between; }
+.bell { font-size: 1.25rem; }
+.count { color: var(--turquoise-dark); font-weight: 700; font-size: 0.9rem; }
+.shortcuts { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 4px; }
+.shortcut {
+  white-space: nowrap; cursor: pointer;
+  background: #fff; border: 1.5px solid var(--border); border-radius: 999px;
+  padding: 8px 13px; font-size: 0.85rem; font-weight: 600; color: var(--navy);
+}
+.shortcut:hover { border-color: var(--turquoise); }
+
+/* ---------- Chips de catégories ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.chip {
+  cursor: pointer; border: 1.5px solid var(--border); background: #fff;
+  color: var(--navy); border-radius: 999px; padding: 8px 14px;
+  font-size: 0.87rem; font-weight: 600;
+}
+.chip.active {
+  background: linear-gradient(120deg, var(--turquoise), var(--turquoise-dark));
+  border-color: transparent; color: #fff;
+}
+
+/* ---------- Cartes missions / freelances / candidatures ---------- */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+  box-shadow: 0 3px 10px rgba(11, 42, 74, 0.05);
+}
+.mission-card { cursor: pointer; }
+.mission-card:hover { border-color: var(--turquoise); }
+.card-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.card h4 { color: var(--navy); font-size: 1.05rem; }
+.client-line { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
+.price-badge {
+  background: rgba(23,184,196,0.14); color: var(--turquoise-dark);
+  font-weight: 800; padding: 6px 10px; border-radius: 10px; white-space: nowrap; font-size: 0.9rem;
+}
+.meta { color: var(--muted); font-size: 0.88rem; margin-top: 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag {
+  background: rgba(23,184,196,0.12); color: var(--turquoise-dark);
+  font-size: 0.78rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+}
+.card .btn { margin-bottom: 0; }
+.card-actions { display: flex; gap: 10px; margin-top: 12px; }
+.card-actions .btn { flex: 1; margin: 0; }
+.btn-refuse { background: #fff; border: 2px solid #C0392B; color: #C0392B; padding: 12px; border-radius: var(--radius); font-weight: 700; cursor: pointer; flex: 1; }
+.status {
+  display: inline-block; font-size: 0.78rem; font-weight: 800;
+  padding: 4px 10px; border-radius: 999px; margin-top: 10px;
+  background: #FEF3DC; color: #9A6B12;
+}
+.status.ok { background: #DFF5E3; color: #1E8449; }
+.status.no { background: #FADBD8; color: #C0392B; }
+
+/* ---------- Grilles de cartes (missions, freelances, candidatures) ---------- */
+#liste-missions, #liste-freelances {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+#liste-missions .card, #liste-freelances .card {
+  margin-bottom: 0; display: flex; flex-direction: column;
+}
+#liste-missions .tags, #liste-freelances .tags { margin-bottom: 12px; }
+#liste-missions .card .btn, #liste-freelances .card .btn { margin-top: auto; }
+#liste-candidatures {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+}
+#liste-candidatures .card { margin-bottom: 0; }
+
+/* ---------- Pagination ---------- */
+.pager {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 480px; margin: 22px auto 0;
+}
+.pager span { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+.pager .btn:disabled { opacity: 0.4; cursor: default; box-shadow: none; }
+
+/* ---------- Détail mission ---------- */
+.big-price {
+  background: linear-gradient(120deg, var(--turquoise), var(--turquoise-dark));
+  color: #fff; font-weight: 800; text-align: center;
+  padding: 14px; border-radius: var(--radius); margin: 14px 0; font-size: 1.1rem;
+}
+.detail-desc { line-height: 1.55; margin-top: 6px; }
+
+/* ---------- Profils ---------- */
+.avatar {
+  width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(140deg, var(--turquoise), var(--turquoise-dark));
+  color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center;
+}
+.avatar.big { width: 84px; height: 84px; font-size: 2rem; margin: 0 auto 10px; }
+.profil-head {
+  background: linear-gradient(150deg, var(--navy), var(--navy-dark));
+  color: #fff; text-align: center; border-radius: 20px; padding: 24px 16px; margin-bottom: 16px;
+}
+.profil-head .muted { color: #BFE3EA; }
+.stars-line { color: #F5B041; font-weight: 700; margin-top: 4px; }
+.person-row { display: flex; gap: 12px; align-items: center; }
+.portfolio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.thumb {
+  height: 84px; border-radius: 14px;
+  background: linear-gradient(140deg, rgba(23,184,196,0.35), rgba(11,42,74,0.55));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 0.8rem; text-align: center; padding: 6px;
+}
+.center-card { text-align: center; }
+.center-card .avatar { margin: 0 auto 8px; }
+.center-card strong, .center-card span { display: block; }
+
+/* ---------- Messagerie ---------- */
+#view-messages.active { display: flex; flex-direction: column; }
+.chat-head {
+  background: var(--navy); color: #fff;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px max(16px, calc((100% - 760px) / 2));
+}
+.chat-head .online { display: block; color: #7FE3C0; font-size: 0.8rem; }
+.chat-body {
+  padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--bg);
+  flex: 1; width: 100%; max-width: 760px; margin: 0 auto;
+}
+.day {
+  align-self: center; background: #E4EBF1; color: var(--muted);
+  font-size: 0.78rem; padding: 4px 12px; border-radius: 999px;
+}
+.bubble { max-width: 78%; padding: 11px 14px; border-radius: 18px; line-height: 1.4; font-size: 0.95rem; }
+.bubble .time { display: block; font-size: 0.7rem; margin-top: 4px; opacity: 0.75; text-align: right; }
+.bubble.in { background: #E9EEF3; align-self: flex-start; border-bottom-left-radius: 6px; }
+.bubble.out {
+  background: linear-gradient(120deg, var(--turquoise), var(--turquoise-dark));
+  color: #fff; align-self: flex-end; border-bottom-right-radius: 6px;
+}
+.chat-input {
+  display: flex; gap: 10px; padding: 12px; background: #fff;
+  border-top: 1px solid var(--border); position: sticky; bottom: 0;
+  width: 100%; max-width: 760px; margin: 0 auto;
+}
+.chat-input input { margin: 0; border-radius: 999px; }
+.send {
+  width: 48px; height: 48px; border: none; border-radius: 50%; cursor: pointer;
+  background: linear-gradient(120deg, var(--turquoise), var(--turquoise-dark));
+  color: #fff; font-size: 1.05rem; flex-shrink: 0;
+}
+
+/* ---------- Évaluation ---------- */
+.stars { display: flex; justify-content: center; gap: 6px; margin: 16px 0 4px; }
+.stars button {
+  background: none; border: none; cursor: pointer;
+  font-size: 2.3rem; color: #D5DCE4; line-height: 1; padding: 0;
+}
+.stars button.on { color: #F5B041; }
+.success-icon {
+  width: 84px; height: 84px; margin: 30px auto 16px; border-radius: 50%;
+  background: linear-gradient(140deg, var(--turquoise), #2BD4C0);
+  color: #fff; font-size: 2.4rem; display: flex; align-items: center; justify-content: center;
+}
+
+/* ============================================================
+   Grand écran : détail et profil en deux colonnes
+   ============================================================ */
+@media (min-width: 900px) {
+  .hero { padding: 64px 20px 52px; }
+  .logo-text { font-size: 2.1rem; }
+
+  /* Détail mission : texte à gauche, budget / délai / action à droite */
+  #detail-content {
+    display: grid; grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 32px; align-items: start; grid-auto-flow: row dense;
+  }
+  #detail-content > h2, #detail-content > .client-line { grid-column: 1 / -1; }
+  #detail-content > h3, #detail-content > .detail-desc, #detail-content > .tags { grid-column: 1; }
+  #detail-content > .big-price, #detail-content > .meta, #detail-content > button { grid-column: 2; }
+  #detail-content > .big-price { margin: 14px 0 6px; }
+
+  /* Profil : en-tête en colonne latérale, contenu à droite */
+  #profil-content {
+    display: grid; grid-template-columns: 320px minmax(0, 1fr);
+    column-gap: 32px; align-items: start;
+  }
+  #profil-content > .profil-head { grid-row: 1 / span 10; margin-bottom: 0; }
+  #profil-content > :not(.profil-head) { grid-column: 2; }
+  #profil-content > button { max-width: 340px; }
+  .thumb { height: 110px; }
+}
+
+/* ============================================================
+   Écrans moyens et petits : retour en colonnes réduites
+   ============================================================ */
+@media (max-width: 1024px) {
+  #liste-missions, #liste-freelances { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+  #liste-candidatures { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  #liste-missions, #liste-freelances { grid-template-columns: 1fr; }
+  .view-body { padding: 20px 16px 32px; }
+
+  /* Barre du haut compacte : logo centré, liens en dessous */
+  .bottom-nav { flex-wrap: wrap; justify-content: center; padding: 10px 12px; }
+  .nav-logo { width: 100%; text-align: center; margin: 0 0 4px; }
+  .bottom-nav button { flex: 1; justify-content: center; font-size: 0.8rem; padding: 8px 4px; }
+}

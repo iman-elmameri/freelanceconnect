@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreelanceConnect — Connect • Work • Grow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Barre de navigation principale (en haut, pleine largeur) ===== -->
+  <nav class="bottom-nav" id="bottom-nav" hidden>
+    <span class="nav-logo">Freelance<span>Connect</span></span>
+    <button data-nav="missions"><span>🏠</span>Accueil</button>
+    <button data-nav="missions"><span>💼</span>Missions</button>
+    <button data-nav="messages"><span>💬</span>Messages</button>
+    <button data-nav="profil"><span>👤</span>Profil</button>
+  </nav>
+
+<!-- Conteneur du site : pleine page, contenu centré (max 1200px) -->
+<div class="site">
+
+  <!-- ============ VUE : BIENVENUE ============ -->
+  <section class="view active" id="view-bienvenue">
+    <div class="hero">
+      <div class="logo-badge">F</div>
+      <h1 class="logo-text">Freelance<span>Connect</span></h1>
+      <p class="tagline">Connect • Work • Grow</p>
+    </div>
+    <div class="view-body center">
+      <h2>Bienvenue !</h2>
+      <p class="subtitle">Trouvez des missions et des freelances</p>
+      <button class="btn btn-dark" data-nav="connexion">Se connecter</button>
+      <button class="btn btn-outline" data-nav="inscription">Créer un compte</button>
+      <p class="ou">Ou continuer avec</p>
+      <div class="social-row">
+        <button class="btn-social" type="button">Google</button>
+        <button class="btn-social" type="button">Apple</button>
+        <button class="btn-social" type="button">Facebook</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VUE : INSCRIPTION ============ -->
+  <section class="view" id="view-inscription">
+    <div class="view-body">
+      <button class="back-link" data-nav="bienvenue">‹ Retour</button>
+      <h2>Créer un compte</h2>
+      <p class="subtitle">Choisissez votre rôle pour commencer</p>
+
+      <div class="role-row">
+        <button type="button" class="role-card selected" id="role-freelancer">
+          <strong>Freelancer</strong>
+          <span>Je cherche des missions</span>
+        </button>
+        <button type="button" class="role-card" id="role-client">
+          <strong>Client</strong>
+          <span>Je publie des missions</span>
+        </button>
+      </div>
+
+      <form id="form-inscription" novalidate>
+        <label>Nom complet
+          <input type="text" id="ins-nom" placeholder="Ex : Sara El Amrani" autocomplete="name">
+        </label>
+        <label>Adresse e-mail
+          <input type="email" id="ins-email" placeholder="vous@exemple.com" autocomplete="email">
+        </label>
+        <label>Mot de passe
+          <input type="password" id="ins-mdp" placeholder="••••••••" autocomplete="new-password">
+        </label>
+        <label>Confirmer le mot de passe
+          <input type="password" id="ins-mdp2" placeholder="••••••••" autocomplete="new-password">
+        </label>
+        <p class="form-error" id="ins-error"></p>
+        <button class="btn btn-primary" type="submit">S'inscrire</button>
+      </form>
+      <p class="switch-line">Déjà un compte ? <a href="#" data-nav="connexion">Se connecter</a></p>
+    </div>
+  </section>
+
+  <!-- ============ VUE : CONNEXION ============ -->
+  <section class="view" id="view-connexion">
+    <div class="view-body">
+      <button class="back-link" data-nav="bienvenue">‹ Retour</button>
+      <div class="mini-logo">Freelance<span>Connect</span></div>
+      <h2>Bon retour !</h2>
+      <p class="subtitle">Connectez-vous à votre compte</p>
+      <form id="form-connexion" novalidate>
+        <label>Adresse e-mail
+          <input type="email" id="conn-email" placeholder="vous@exemple.com" autocomplete="email">
+        </label>
+        <label>Mot de passe
+          <input type="password" id="conn-mdp" placeholder="••••••••" autocomplete="current-password">
+        </label>
+        <p class="forgot"><a href="#" id="mdp-oublie">Mot de passe oublié ?</a></p>
+        <button class="btn btn-dark" type="submit">Se connecter</button>
+      </form>
+      <p class="switch-line">Pas encore de compte ? <a href="#" data-nav="inscription">Créer un compte</a></p>
+    </div>
+  </section>
+
+  <!-- ============ VUE : MISSIONS ============ -->
+  <section class="view" id="view-missions">
+    <div class="view-body">
+      <div class="head-row">
+        <h2 id="bonjour">Bonjour, Sara</h2>
+        <span class="bell">🔔</span>
+      </div>
+
+      <!-- Raccourcis vers les autres espaces -->
+      <div class="shortcuts">
+        <button class="shortcut" data-nav="publier">＋ Publier une mission</button>
+        <button class="shortcut" data-nav="recherche">🔎 Trouver un freelance</button>
+        <button class="shortcut" data-nav="candidatures">📩 Candidatures reçues</button>
+        <button class="shortcut" data-nav="evaluation">⭐ Évaluer</button>
+      </div>
+
+      <input type="search" id="recherche-mission" class="search" placeholder="Rechercher une mission...">
+      <div class="chips" id="chips-missions"></div>
+
+      <div class="head-row">
+        <h3>Missions disponibles</h3>
+        <span class="count" id="missions-count"></span>
+      </div>
+      <div id="liste-missions"></div>
+      <p class="empty" id="missions-empty" hidden>Aucune mission ne correspond à votre recherche.</p>
+
+      <div class="pager">
+        <button class="btn btn-outline small" id="btn-retour-page">‹ Retour</button>
+        <span id="page-indicator">Page 1 / 1</span>
+        <button class="btn btn-primary small" id="btn-suivant-page">Suivant ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VUE : DÉTAIL DE LA MISSION ============ -->
+  <section class="view" id="view-detail">
+    <div class="view-body">
+      <button class="back-link" data-nav="missions">‹ Retour</button>
+      <div id="detail-content"></div>
+    </div>
+  </section>
+
+  <!-- ============ VUE : POSTULER ============ -->
+  <section class="view" id="view-postuler">
+    <div class="view-body">
+      <button class="back-link" id="postuler-retour-haut">‹ Retour</button>
+      <h2>Postuler à la mission</h2>
+      <div id="postuler-recap"></div>
+      <form id="form-postuler" novalidate>
+        <label>Votre prix proposé (€)
+          <input type="number" id="cand-prix" min="1" placeholder="Ex : 750">
+        </label>
+        <label>Votre délai
+          <input type="text" id="cand-delai" placeholder="Ex : 10 jours">
+        </label>
+        <label>Message
+          <textarea id="cand-message" rows="5" placeholder="Présentez-vous au client..."></textarea>
+        </label>
+        <p class="form-error" id="cand-error"></p>
+        <div class="btn-row">
+          <button class="btn btn-outline" type="button" id="btn-postuler-retour">Retour</button>
+          <button class="btn btn-primary" type="submit">Suivant</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ VUE : CANDIDATURE ENVOYÉE ============ -->
+  <section class="view" id="view-envoye">
+    <div class="view-body center">
+      <div class="success-icon">✓</div>
+      <h2>Candidature envoyée !</h2>
+      <p class="subtitle">Le client a bien reçu votre candidature.<br>Vous la retrouvez dans « Candidatures reçues ».</p>
+      <button class="btn btn-primary" data-nav="candidatures">Voir les candidatures</button>
+      <button class="btn btn-outline" data-nav="missions">Retour aux missions</button>
+    </div>
+  </section>
+
+  <!-- ============ VUE : PUBLIER UNE MISSION ============ -->
+  <section class="view" id="view-publier">
+    <div class="view-body">
+      <button class="back-link" data-nav="missions">‹ Retour</button>
+      <h2>Publier une mission</h2>
+      <p class="subtitle">Décrivez le travail que vous proposez</p>
+      <form id="form-publier" novalidate>
+        <label>Titre de la mission
+          <input type="text" id="pub-titre" placeholder="Ex : Créer un site e-commerce">
+        </label>
+        <span class="label-like">Catégorie</span>
+        <div class="chips" id="chips-publier"></div>
+        <label>Ou écrivez votre domaine
+          <input type="text" id="pub-domaine-libre" placeholder="Ex : Traduction, Coaching...">
+        </label>
+        <label>Description du projet
+          <textarea id="pub-description" rows="5" placeholder="Décrivez le projet, les besoins, le résultat attendu..."></textarea>
+        </label>
+        <label>Budget (€)
+          <input type="number" id="pub-budget" min="1" placeholder="Ex : 800">
+        </label>
+        <label>Délai
+          <input type="text" id="pub-delai" placeholder="Ex : 2 semaines">
+        </label>
+        <p class="form-error" id="pub-error"></p>
+        <button class="btn btn-primary" type="submit">Publier la mission</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ VUE : RECHERCHE FREELANCE ============ -->
+  <section class="view" id="view-recherche">
+    <div class="view-body">
+      <button class="back-link" data-nav="missions">‹ Retour</button>
+      <h2>Trouver un freelance</h2>
+      <input type="search" id="recherche-freelance" class="search" placeholder="Rechercher par nom ou compétence...">
+      <div class="chips" id="chips-recherche"></div>
+      <h3>Freelances disponibles</h3>
+      <div id="liste-freelances"></div>
+      <p class="empty" id="freelances-empty" hidden>Aucun freelance ne correspond à votre recherche.</p>
+    </div>
+  </section>
+
+  <!-- ============ VUE : PROFIL FREELANCER ============ -->
+  <section class="view" id="view-profil">
+    <div class="view-body">
+      <button class="back-link" data-nav="recherche">‹ Retour</button>
+      <div id="profil-content"></div>
+    </div>
+  </section>
+
+  <!-- ============ VUE : CANDIDATURES REÇUES ============ -->
+  <section class="view" id="view-candidatures">
+    <div class="view-body">
+      <button class="back-link" data-nav="missions">‹ Retour</button>
+      <h2>Candidatures reçues</h2>
+      <p class="subtitle">Mission : Créer un site e-commerce</p>
+      <div id="liste-candidatures"></div>
+      <p class="empty" id="candidatures-empty" hidden>Aucune candidature pour le moment.</p>
+    </div>
+  </section>
+
+  <!-- ============ VUE : MESSAGES ============ -->
+  <section class="view" id="view-messages">
+    <div class="chat-head">
+      <button class="back-link light" data-nav="missions">‹</button>
+      <div class="avatar">A</div>
+      <div>
+        <strong>Ahmed Benali</strong>
+        <span class="online">● En ligne</span>
+      </div>
+    </div>
+    <div class="chat-body" id="chat-body">
+      <div class="day">Aujourd'hui</div>
+      <div class="bubble in">Bonjour, je suis intéressé par votre mission<span class="time">09:32</span></div>
+      <div class="bubble out">Bonjour ! Merci, pouvez-vous commencer cette semaine ?<span class="time">09:33 ✓✓</span></div>
+      <div class="bubble in">Oui, je peux commencer dès lundi<span class="time">09:34</span></div>
+    </div>
+    <form class="chat-input" id="form-message">
+      <input type="text" id="message-texte" placeholder="Écrire un message..." autocomplete="off">
+      <button class="send" type="submit" aria-label="Envoyer">➤</button>
+    </form>
+  </section>
+
+  <!-- ============ VUE : ÉVALUATION ============ -->
+  <section class="view" id="view-evaluation">
+    <div class="view-body">
+      <button class="back-link" data-nav="missions">‹ Retour</button>
+      <h2>Évaluer le freelancer</h2>
+      <div class="card center-card">
+        <div class="avatar big">S</div>
+        <strong>Sara El Amrani</strong>
+        <span class="muted">Développeuse Web</span>
+      </div>
+      <div class="stars" id="stars" role="radiogroup" aria-label="Note">
+        <button type="button" data-note="1">★</button>
+        <button type="button" data-note="2">★</button>
+        <button type="button" data-note="3">★</button>
+        <button type="button" data-note="4">★</button>
+        <button type="button" data-note="5">★</button>
+      </div>
+      <p class="center muted" id="note-label">Touchez une étoile pour noter</p>
+      <label>Votre commentaire
+        <textarea id="eval-commentaire" rows="4" placeholder="Comment s'est passée la mission ?"></textarea>
+      </label>
+      <p class="form-error" id="eval-error"></p>
+      <button class="btn btn-primary" id="btn-envoyer-avis">Envoyer l'avis</button>
+      <p class="success-msg" id="eval-success" hidden>✓ Merci ! Votre avis a bien été envoyé.</p>
+    </div>
+  </section>
+
+</div><!-- /.site -->
+
+<script src="app.js"></script>
+</body>
+</html>
