@@ -1,0 +1,111 @@
+/* ============================================================
+   FreelanceConnect — app.css
+   MODE APPLICATION : surcouche appliquée uniquement quand
+   <body class="app-mode"> (page app.html). Transforme la mise
+   en page « site pleine page » de style.css en colonne mobile
+   façon application (comme les écrans Figma) : fond bleu nuit
+   autour du téléphone, colonne centrée de 430 px, barre de
+   navigation EN BAS, grilles en une seule colonne.
+   Aucune règle de style.css n'est modifiée : tout est scopé
+   sous body.app-mode, donc plus spécifique et chargé après.
+   ============================================================ */
+
+/* ---------- Fond de la page : dégradé bleu nuit ---------- */
+body.app-mode {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(23, 184, 196, 0.22), transparent 60%),
+    linear-gradient(160deg, #123c66 0%, #0B2A4A 45%, #071E36 100%);
+  background-attachment: fixed;
+}
+
+/* ---------- La « coque » du téléphone : colonne centrée ---------- */
+body.app-mode .site {
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--bg);
+  min-height: 100vh;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  /* Laisse la place à la barre de navigation fixe du bas */
+  padding-bottom: 78px;
+}
+
+/* Corps des vues : marges façon mobile */
+body.app-mode .view-body { padding: 22px 18px 34px; }
+
+/* Les formulaires occupent toute la largeur de la colonne
+   (annule le max-width: 640px centré du mode site) */
+body.app-mode #view-inscription .view-body,
+body.app-mode #view-connexion .view-body,
+body.app-mode #view-postuler .view-body,
+body.app-mode #view-publier .view-body,
+body.app-mode #view-evaluation .view-body,
+body.app-mode #view-bienvenue .view-body,
+body.app-mode #view-envoye .view-body { max-width: none; margin: 0; }
+
+/* Recherche et pagination : pleine largeur de la colonne */
+body.app-mode #view-missions .search,
+body.app-mode #view-recherche .search { max-width: none; }
+body.app-mode .pager { max-width: none; }
+
+/* ---------- Barre de navigation : EN BAS, fixe, façon app ---------- */
+body.app-mode .bottom-nav {
+  position: fixed;
+  top: auto;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  z-index: 80;
+  gap: 2px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 20px rgba(7, 30, 54, 0.35);
+  border-top: 1px solid rgba(23, 184, 196, 0.25);
+}
+/* Le logo texte de la barre du haut n'a pas sa place dans une app */
+body.app-mode .nav-logo { display: none; }
+/* 4 onglets répartis équitablement, icône au-dessus du libellé */
+body.app-mode .bottom-nav button {
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+body.app-mode .bottom-nav button span { font-size: 1.2rem; line-height: 1; }
+
+/* ---------- Grilles de cartes : UNE seule colonne ---------- */
+body.app-mode #liste-missions,
+body.app-mode #liste-freelances,
+body.app-mode #liste-candidatures { grid-template-columns: 1fr; }
+
+/* ---------- Détail mission & profil : retour en une colonne ---------- */
+body.app-mode #detail-content,
+body.app-mode #profil-content { display: block; }
+body.app-mode #profil-content > .profil-head { margin-bottom: 16px; }
+body.app-mode #profil-content > button { max-width: none; }
+body.app-mode .thumb { height: 84px; }
+body.app-mode .detail-img { height: 200px; }
+
+/* ---------- Héros : proportions d'un écran d'accueil mobile ---------- */
+body.app-mode .hero { padding: 40px 18px 32px; }
+body.app-mode .logo-text { font-size: 1.7rem; }
+
+/* ---------- Messagerie : pleine largeur, saisie au-dessus de la barre du bas ---------- */
+body.app-mode .chat-head { padding: 14px 16px; }
+body.app-mode .chat-body { max-width: none; }
+body.app-mode .chat-input {
+  max-width: none;
+  /* Collée juste au-dessus de la barre de navigation fixe */
+  bottom: 70px;
+}
+
+/* ---------- Notifications : au-dessus de la barre du bas ---------- */
+body.app-mode .toast-wrap { bottom: 92px; }
+
+/* ---------- Visionneuse : image adaptée à la largeur du téléphone ---------- */
+body.app-mode .lightbox img { max-width: 94vw; }
