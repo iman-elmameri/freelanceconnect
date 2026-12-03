@@ -23,9 +23,18 @@
   <!-- ============ VUE : BIENVENUE ============ -->
   <section class="view active" id="view-bienvenue">
     <div class="hero">
-      <div class="logo-badge">F</div>
-      <h1 class="logo-text">Freelance<span>Connect</span></h1>
-      <p class="tagline">Connect • Work • Grow</p>
+      <img class="hero-img" src="images/hero.jpg" alt="Un freelance travaillant sur son ordinateur portable">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="logo-badge">F</div>
+        <h1 class="logo-text">Freelance<span>Connect</span></h1>
+        <p class="tagline"><span id="tagline-typed"></span><span class="caret" aria-hidden="true"></span></p>
+        <div class="hero-stats reveal">
+          <div class="stat"><strong class="counter" data-source="missions">0</strong><span>missions</span></div>
+          <div class="stat"><strong class="counter" data-source="freelances">0</strong><span>freelances</span></div>
+          <div class="stat"><strong class="counter" data-source="domaines">0</strong><span>domaines</span></div>
+        </div>
+      </div>
     </div>
     <div class="view-body center">
       <h2>Bienvenue !</h2>
@@ -109,7 +118,7 @@
       </div>
 
       <!-- Raccourcis vers les autres espaces -->
-      <div class="shortcuts">
+      <div class="shortcuts reveal">
         <button class="shortcut" data-nav="publier">＋ Publier une mission</button>
         <button class="shortcut" data-nav="recherche">🔎 Trouver un freelance</button>
         <button class="shortcut" data-nav="candidatures">📩 Candidatures reçues</button>
@@ -290,6 +299,17 @@
   </section>
 
 </div><!-- /.site -->
+
+<!-- ===== Visionneuse d'image (lightbox) pour le portfolio ===== -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Fermer">✕</button>
+  <img id="lightbox-img" src="" alt="Image du portfolio en plein écran">
+  <p id="lightbox-caption"></p>
+</div>
+
+<!-- ===== Notifications (toasts) et confettis ===== -->
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+<canvas id="confetti-canvas"></canvas>
 
 <script src="app.js"></script>
 </body>

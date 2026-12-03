@@ -15,6 +15,21 @@ const DOMAINES = [
   'Community management'
 ];
 
+/* ---------- Images locales (dossier images/) ---------- */
+/* Une image par grande catégorie de mission */
+const IMAGES_CATEGORIES = {
+  'Développement web': 'images/mission-dev.jpg',
+  'Design graphique': 'images/mission-design.jpg',
+  'Montage vidéo': 'images/mission-video.jpg',
+  'Marketing digital': 'images/mission-marketing.jpg'
+};
+/* Réalisations affichées dans le portfolio des profils */
+const PORTFOLIO = [
+  { img: 'images/portfolio-site.jpg', titre: 'Site vitrine WordPress' },
+  { img: 'images/portfolio-ecommerce.jpg', titre: 'Boutique e-commerce' },
+  { img: 'images/portfolio-logo.jpg', titre: 'Logo & identité visuelle' }
+];
+
 /* ---------- Données : les missions ---------- */
 const missions = [
   {
@@ -113,6 +128,9 @@ function afficherVue(nom) {
     b.classList.toggle('active', b.getAttribute('data-nav') === nom);
   });
   window.scrollTo(0, 0);
+  /* Animations : révélations au scroll et compteurs de l'accueil */
+  if (cible) observerReveals(cible);
+  if (nom === 'bienvenue') animerCompteurs();
 }
 
 /* Tous les boutons avec data-nav naviguent vers la vue correspondante */
@@ -181,7 +199,12 @@ function afficherMissions() {
   pageItems.forEach(function (m) {
     const carte = document.createElement('article');
     carte.className = 'card mission-card';
+    const imgCat = IMAGES_CATEGORIES[m.categorie];
+    const entete = imgCat
+      ? '<img class="card-img" src="' + imgCat + '" alt="">'
+      : '<div class="card-img card-img-fallback">' + m.categorie.charAt(0) + '</div>';
     carte.innerHTML =
+      entete +
       '<div class="card-top"><div><h4></h4><p class="client-line"></p></div>' +
       '<span class="price-badge"></span></div>' +
       '<p class="meta"></p><div class="tags"></div>' +
@@ -222,7 +245,10 @@ function ouvrirDetail(id) {
   if (!m) return;
   etat.missionOuverte = m;
   const c = document.getElementById('detail-content');
+  const imgDetail = IMAGES_CATEGORIES[m.categorie]
+    ? '<img class="detail-img" src="' + IMAGES_CATEGORIES[m.categorie] + '" alt="">' : '';
   c.innerHTML =
+    imgDetail +
     '<h2></h2><p class="client-line"></p>' +
     '<div class="big-price"></div>' +
     '<h3>Description</h3><p class="detail-desc"></p>' +
@@ -289,6 +315,8 @@ document.getElementById('form-postuler').addEventListener('submit', function (e)
   e.target.reset();
   afficherCandidatures();
   afficherVue('envoye');
+  lancerConfetti();
+  afficherToast('Candidature envoyée au client !');
 });
 
 /* ============================================================
@@ -335,6 +363,8 @@ document.getElementById('form-publier').addEventListener('submit', function (e) 
   etat.page = 1;
   afficherMissions();
   afficherVue('missions');
+  lancerConfetti();
+  afficherToast('Votre mission a été publiée !');
 });
 
 /* ============================================================
@@ -394,7 +424,9 @@ function ouvrirProfil(id) {
     '<button class="btn btn-primary" type="button" id="btn-contacter" style="max-width:240px;margin:14px auto 0">Contacter</button></div>' +
     '<h3>Compétences</h3><div class="tags competences"></div>' +
     '<h3>Portfolio</h3><div class="portfolio">' +
-    '<div class="thumb">Projet 1</div><div class="thumb">Projet 2</div><div class="thumb">Projet 3</div></div>' +
+    PORTFOLIO.map(function (p, i) {
+      return '<button type="button" class="thumb" data-index="' + i + '"><img src="' + p.img + '" alt="' + p.titre + '"><span>' + p.titre + '</span></button>';
+    }).join('') + '</div>' +
     '<h3>Avis clients</h3>' +
     '<div class="card"><p class="stars-line">★★★★★</p><p>« Très professionnelle, travail soigné et livré dans les délais. Je recommande ! »</p><p class="client-line">— Sophie Martin, cliente</p></div>' +
     '<div class="card"><p class="stars-line">★★★★★</p><p>« Communication facile et résultat au-dessus de nos attentes. »</p><p class="client-line">— Adam Cherif, client</p></div>' +
@@ -407,6 +439,13 @@ function ouvrirProfil(id) {
   f.tags.forEach(function (t) {
     const s = document.createElement('span');
     s.className = 'tag'; s.textContent = t; comp.appendChild(s);
+  });
+  /* Cliquer sur une réalisation du portfolio l'ouvre en grand (lightbox) */
+  c.querySelectorAll('.thumb').forEach(function (t) {
+    t.addEventListener('click', function () {
+      const p = PORTFOLIO[Number(t.getAttribute('data-index'))];
+      if (p) ouvrirLightbox(p.img, p.titre + ' — portfolio de ' + f.nom);
+    });
   });
   document.getElementById('btn-contacter').addEventListener('click', function () { afficherVue('messages'); });
   document.getElementById('btn-vers-eval').addEventListener('click', function () { afficherVue('evaluation'); });
@@ -440,8 +479,8 @@ function afficherCandidatures() {
     }
     majBadge();
     const boutons = carte.querySelectorAll('.card-actions button');
-    boutons[0].addEventListener('click', function () { cand.statut = 'Acceptée'; majBadge(); });
-    boutons[1].addEventListener('click', function () { cand.statut = 'Refusée'; majBadge(); });
+    boutons[0].addEventListener('click', function () { cand.statut = 'Acceptée'; majBadge(); afficherToast('Candidature de ' + cand.nom + ' acceptée'); });
+    boutons[1].addEventListener('click', function () { cand.statut = 'Refusée'; majBadge(); afficherToast('Candidature de ' + cand.nom + ' refusée'); });
     conteneur.appendChild(carte);
   });
 }
@@ -489,6 +528,7 @@ document.getElementById('btn-envoyer-avis').addEventListener('click', function (
   }
   document.getElementById('eval-error').textContent = '';
   document.getElementById('eval-success').hidden = false;
+  afficherToast('Merci ! Votre avis a été envoyé.');
 });
 
 /* ============================================================
@@ -539,3 +579,151 @@ afficherChipsPublier();
 afficherFreelances();
 afficherCandidatures();
 afficherVue('bienvenue');
+
+/* ============================================================
+   ANIMATIONS & INTERACTIONS (JavaScript fait maison)
+   Slogan tapé lettre par lettre, compteurs animés, révélations
+   au scroll (IntersectionObserver), visionneuse du portfolio,
+   pluie de confettis et notifications (toasts).
+   ============================================================ */
+
+/* ----- 1. Slogan « Connect • Work • Grow » tapé en direct ----- */
+let saisieLancee = false;
+function demarrerSaisie() {
+  if (saisieLancee) return;
+  saisieLancee = true;
+  const el = document.getElementById('tagline-typed');
+  if (!el) return;
+  const texte = 'Connect • Work • Grow';
+  let i = 0;
+  (function taper() {
+    if (i <= texte.length) {
+      el.textContent = texte.slice(0, i);
+      i++;
+      setTimeout(taper, 65);
+    }
+  })();
+}
+
+/* ----- 2. Compteurs animés de l'écran d'accueil ----- */
+function animerCompteurs() {
+  document.querySelectorAll('.counter').forEach(function (el) {
+    const source = el.getAttribute('data-source');
+    const cible = source === 'missions' ? missions.length
+      : source === 'freelances' ? freelances.length
+      : DOMAINES.length;
+    const debut = performance.now();
+    const duree = 1100;
+    (function pas(t) {
+      const p = Math.min(1, (t - debut) / duree);
+      el.textContent = Math.round(cible * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(pas);
+    })(debut);
+  });
+}
+
+/* ----- 3. Révélation douce des blocs marqués .reveal ----- */
+let observateurReveals = null;
+function observerReveals(conteneur) {
+  const cibles = conteneur.querySelectorAll('.reveal:not(.visible)');
+  if (!('IntersectionObserver' in window)) {
+    cibles.forEach(function (el) { el.classList.add('visible'); });
+    return;
+  }
+  if (!observateurReveals) {
+    observateurReveals = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observateurReveals.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+  }
+  cibles.forEach(function (el) { observateurReveals.observe(el); });
+}
+
+/* ----- 4. Visionneuse (lightbox) du portfolio ----- */
+function ouvrirLightbox(src, legende) {
+  const lb = document.getElementById('lightbox');
+  if (!lb) return;
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-caption').textContent = legende || '';
+  lb.hidden = false;
+  requestAnimationFrame(function () { lb.classList.add('open'); });
+}
+function fermerLightbox() {
+  const lb = document.getElementById('lightbox');
+  if (!lb || lb.hidden) return;
+  lb.classList.remove('open');
+  setTimeout(function () { lb.hidden = true; }, 200);
+}
+document.getElementById('lightbox-close').addEventListener('click', fermerLightbox);
+document.getElementById('lightbox').addEventListener('click', function (e) {
+  if (e.target === this) fermerLightbox();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') fermerLightbox();
+});
+
+/* ----- 5. Pluie de confettis (canvas, sans bibliothèque) ----- */
+function lancerConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const couleurs = ['#17B8C4', '#0B2A4A', '#F5B041', '#2BD4C0', '#FFFFFF'];
+  const parts = [];
+  for (let i = 0; i < 120; i++) {
+    parts.push({
+      x: window.innerWidth / 2 + (Math.random() - 0.5) * 260,
+      y: window.innerHeight * 0.35,
+      vx: (Math.random() - 0.5) * 11,
+      vy: -Math.random() * 11 - 4,
+      w: 6 + Math.random() * 6,
+      h: 8 + Math.random() * 8,
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.3,
+      couleur: couleurs[i % couleurs.length],
+      vie: 1
+    });
+  }
+  let frames = 0;
+  (function animer() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    parts.forEach(function (p) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.28;         /* gravité */
+      p.vx *= 0.99;         /* friction */
+      p.rot += p.vr;
+      p.vie -= 0.006;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.max(0, p.vie);
+      ctx.fillStyle = p.couleur;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 180) requestAnimationFrame(animer);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  })();
+}
+
+/* ----- 6. Notifications (toasts) ----- */
+function afficherToast(message) {
+  const zone = document.getElementById('toast-wrap');
+  if (!zone) return;
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = message;
+  zone.appendChild(t);
+  setTimeout(function () { t.classList.add('out'); }, 2600);
+  setTimeout(function () { t.remove(); }, 3100);
+}
+
+/* Lancement de l'effet machine à écrire au chargement */
+demarrerSaisie();
