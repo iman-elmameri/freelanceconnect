@@ -1,20 +1,20 @@
 /* ============================================================
-   FreelanceConnect — app.css
+   FreelanceConnect — app.css (version VIOLETTE)
    MODE APPLICATION : surcouche appliquée uniquement quand
    <body class="app-mode"> (page app.html). Transforme la mise
-   en page « site pleine page » de style.css en colonne mobile
-   façon application (comme les écrans Figma) : fond bleu nuit
-   autour du téléphone, colonne centrée de 430 px, barre de
-   navigation EN BAS, grilles en une seule colonne.
-   Aucune règle de style.css n'est modifiée : tout est scopé
-   sous body.app-mode, donc plus spécifique et chargé après.
+   en page « site » de style.css en colonne mobile façon
+   application : fond violet foncé autour du téléphone, colonne
+   centrée de 430 px, barre d'onglets EN BAS, grilles en une
+   seule colonne. La barre latérale et la barre supérieure du
+   mode site sont masquées. Aucune règle de style.css n'est
+   modifiée : tout est scopé sous body.app-mode.
    ============================================================ */
 
-/* ---------- Fond de la page : dégradé bleu nuit ---------- */
+/* ---------- Fond de la page : dégradé violet foncé ---------- */
 body.app-mode {
   background:
-    radial-gradient(1200px 600px at 50% -10%, rgba(23, 184, 196, 0.22), transparent 60%),
-    linear-gradient(160deg, #123c66 0%, #0B2A4A 45%, #071E36 100%);
+    radial-gradient(1200px 600px at 50% -10%, rgba(139, 92, 246, 0.35), transparent 60%),
+    linear-gradient(160deg, #4C1D95 0%, #3B1163 45%, #2A0A47 100%);
   background-attachment: fixed;
 }
 
@@ -24,31 +24,42 @@ body.app-mode .site {
   margin: 0 auto;
   background: var(--bg);
   min-height: 100vh;
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  /* Laisse la place à la barre de navigation fixe du bas */
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  /* Laisse la place à la barre d'onglets fixe du bas */
   padding-bottom: 78px;
 }
+
+/* Ni barre latérale ni barre supérieure dans le mode application */
+body.app-mode .sidebar,
+body.app-mode .topbar { display: none !important; }
+body.app-mode .shell { display: block; }
 
 /* Corps des vues : marges façon mobile */
 body.app-mode .view-body { padding: 22px 18px 34px; }
 
-/* Les formulaires occupent toute la largeur de la colonne
-   (annule le max-width: 640px centré du mode site) */
+/* Les formulaires occupent toute la largeur de la colonne */
 body.app-mode #view-inscription .view-body,
 body.app-mode #view-connexion .view-body,
 body.app-mode #view-postuler .view-body,
 body.app-mode #view-publier .view-body,
 body.app-mode #view-evaluation .view-body,
 body.app-mode #view-bienvenue .view-body,
-body.app-mode #view-envoye .view-body { max-width: none; margin: 0; }
+body.app-mode #view-envoye .view-body,
+body.app-mode #view-modifier-profil .view-body,
+body.app-mode #view-profil-client .view-body { max-width: none; margin-left: 0; margin-right: 0; width: 100%; }
+
+/* Cartes formulaire (inscription / connexion) : pleine largeur, marges réduites */
+body.app-mode #view-inscription .view-body,
+body.app-mode #view-connexion .view-body { margin-top: 18px; margin-bottom: 18px; padding: 24px 20px 26px; }
 
 /* Recherche et pagination : pleine largeur de la colonne */
 body.app-mode #view-missions .search,
 body.app-mode #view-recherche .search { max-width: none; }
 body.app-mode .pager { max-width: none; }
 
-/* ---------- Barre de navigation : EN BAS, fixe, façon app ---------- */
-body.app-mode .bottom-nav {
+/* ---------- Barre d'onglets : EN BAS, fixe, façon app ---------- */
+body.app-mode .bottom-nav:not([hidden]) {
+  display: flex;
   position: fixed;
   top: auto;
   bottom: 0;
@@ -59,24 +70,33 @@ body.app-mode .bottom-nav {
   z-index: 80;
   gap: 2px;
   padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
-  box-shadow: 0 -4px 20px rgba(7, 30, 54, 0.35);
-  border-top: 1px solid rgba(23, 184, 196, 0.25);
+  background: linear-gradient(120deg, var(--violet-fonce), var(--violet-fonce-2));
+  box-shadow: 0 -4px 20px rgba(42, 10, 71, 0.45);
+  border-top: 1px solid rgba(167, 139, 250, 0.35);
 }
-/* Le logo texte de la barre du haut n'a pas sa place dans une app */
+/* Le logo texte n'a pas sa place dans une barre d'onglets */
 body.app-mode .nav-logo { display: none; }
 /* 4 onglets répartis équitablement, icône au-dessus du libellé */
 body.app-mode .bottom-nav button {
   flex: 1;
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
   padding: 6px 2px;
+  border: none;
+  background: none;
+  cursor: pointer;
   border-radius: 12px;
+  font-family: inherit;
+  color: #D9D2F5;
   font-size: 0.7rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 body.app-mode .bottom-nav button span { font-size: 1.2rem; line-height: 1; }
+body.app-mode .bottom-nav button.active { color: #fff; background: rgba(139, 92, 246, 0.35); }
 
 /* ---------- Grilles de cartes : UNE seule colonne ---------- */
 body.app-mode #liste-missions,
@@ -89,7 +109,7 @@ body.app-mode #profil-content { display: block; }
 body.app-mode #profil-content > .profil-head { margin-bottom: 16px; }
 body.app-mode #profil-content > button { max-width: none; }
 body.app-mode .thumb { height: 84px; }
-body.app-mode .detail-img { height: 200px; }
+body.app-mode .detail-banner { height: 130px; }
 
 /* ---------- Héros : proportions d'un écran d'accueil mobile ---------- */
 body.app-mode .hero { padding: 40px 18px 32px; }
@@ -100,12 +120,12 @@ body.app-mode .chat-head { padding: 14px 16px; }
 body.app-mode .chat-body { max-width: none; }
 body.app-mode .chat-input {
   max-width: none;
-  /* Collée juste au-dessus de la barre de navigation fixe */
+  /* Collée juste au-dessus de la barre d'onglets fixe */
   bottom: 70px;
 }
 
 /* ---------- Notifications : au-dessus de la barre du bas ---------- */
 body.app-mode .toast-wrap { bottom: 92px; }
 
-/* ---------- Visionneuse : image adaptée à la largeur du téléphone ---------- */
-body.app-mode .lightbox img { max-width: 94vw; }
+/* ---------- Visionneuse : dégradé adapté à la largeur du téléphone ---------- */
+body.app-mode .lightbox-art { width: 94vw; }

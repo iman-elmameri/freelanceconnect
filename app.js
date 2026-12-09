@@ -4,6 +4,12 @@
    filtre par catégorie, pagination, formulaires fonctionnels.
    ============================================================ */
 
+/* Déclarations avancées : afficherVue() est appelée pendant le chargement,
+   avant les sections « animations » plus bas — ces variables doivent donc
+   exister dès le début du script (sinon erreur TDZ qui bloque la suite). */
+var observateurReveals = null;
+var saisieLancee = false;
+
 /* ---------- Les 7 domaines (exactement ceux du cahier des charges) ---------- */
 const DOMAINES = [
   'Développement web',
@@ -15,19 +21,26 @@ const DOMAINES = [
   'Community management'
 ];
 
-/* ---------- Images locales (dossier images/) ---------- */
-/* Une image par grande catégorie de mission */
-const IMAGES_CATEGORIES = {
-  'Développement web': 'images/mission-dev.jpg',
-  'Design graphique': 'images/mission-design.jpg',
-  'Montage vidéo': 'images/mission-video.jpg',
-  'Marketing digital': 'images/mission-marketing.jpg'
+/* ---------- Dégradés violets (aucune photo : bannières dégradées) ---------- */
+/* Une classe de dégradé par grande catégorie de mission (charte violette) */
+const GRADIENTS_CATEGORIES = {
+  'Développement web': 'grad-dev',
+  'Design graphique': 'grad-design',
+  'Marketing digital': 'grad-marketing',
+  'Rédaction et traduction': 'grad-redaction',
+  'Montage vidéo': 'grad-video',
+  'Photographie': 'grad-photo',
+  'Community management': 'grad-community'
 };
-/* Réalisations affichées dans le portfolio des profils */
+/* Classe de dégradé d'une catégorie (repli : dégradé violet par défaut) */
+function classeBanniere(categorie) {
+  return GRADIENTS_CATEGORIES[categorie] || 'grad-defaut';
+}
+/* Réalisations affichées dans le portfolio des profils (dégradés, sans photo) */
 const PORTFOLIO = [
-  { img: 'images/portfolio-site.jpg', titre: 'Site vitrine WordPress' },
-  { img: 'images/portfolio-ecommerce.jpg', titre: 'Boutique e-commerce' },
-  { img: 'images/portfolio-logo.jpg', titre: 'Logo & identité visuelle' }
+  { grad: 'grad-a', titre: 'Site vitrine WordPress' },
+  { grad: 'grad-b', titre: 'Boutique e-commerce' },
+  { grad: 'grad-c', titre: 'Logo & identité visuelle' }
 ];
 
 /* ---------- Données : les missions ---------- */
@@ -138,6 +151,19 @@ function afficherVue(nom) {
   document.querySelectorAll('.bottom-nav button').forEach(function (b) {
     b.classList.toggle('active', b.getAttribute('data-nav') === nom);
   });
+  /* Nouvelle mise en page : barre latérale violette pour les vues de
+     l'application, barre supérieure blanche pour les vues publiques */
+  const dansApp = VUES_AVEC_NAV.indexOf(nom) !== -1;
+  const sidebar = document.getElementById('sidebar');
+  if (sidebar) sidebar.hidden = !dansApp;
+  const topbar = document.getElementById('topbar');
+  if (topbar) topbar.hidden = dansApp;
+  /* Élément actif de la barre latérale (les vues filles suivent leur vue mère) */
+  const SB_PARENT = { detail: 'missions', postuler: 'missions', envoye: 'missions', 'modifier-profil': 'profil' };
+  const sbActif = SB_PARENT[nom] || nom;
+  document.querySelectorAll('.sb-item').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('data-nav') === sbActif);
+  });
   window.scrollTo(0, 0);
   /* Animations : révélations au scroll et compteurs de l'accueil */
   if (cible) observerReveals(cible);
@@ -210,10 +236,7 @@ function afficherMissions() {
   pageItems.forEach(function (m) {
     const carte = document.createElement('article');
     carte.className = 'card mission-card';
-    const imgCat = IMAGES_CATEGORIES[m.categorie];
-    const entete = imgCat
-      ? '<img class="card-img" src="' + imgCat + '" alt="">'
-      : '<div class="card-img card-img-fallback">' + m.categorie.charAt(0) + '</div>';
+    const entete = '<div class="card-banner ' + classeBanniere(m.categorie) + '"><span>' + m.categorie + '</span></div>';
     carte.innerHTML =
       entete +
       '<div class="card-top"><div><h4></h4><p class="client-line"></p></div>' +
@@ -256,8 +279,7 @@ function ouvrirDetail(id) {
   if (!m) return;
   etat.missionOuverte = m;
   const c = document.getElementById('detail-content');
-  const imgDetail = IMAGES_CATEGORIES[m.categorie]
-    ? '<img class="detail-img" src="' + IMAGES_CATEGORIES[m.categorie] + '" alt="">' : '';
+  const imgDetail = '<div class="detail-banner ' + classeBanniere(m.categorie) + '"><span></span></div>';
   c.innerHTML =
     imgDetail +
     '<h2></h2><p class="client-line"></p>' +
@@ -271,6 +293,7 @@ function ouvrirDetail(id) {
   c.querySelector('.big-price').textContent = 'Budget : ' + m.budget + ' €';
   c.querySelector('.detail-desc').textContent = m.description;
   c.querySelector('.meta').textContent = '⏱ Délai : ' + m.delai + ' • Catégorie : ' + m.categorie;
+  c.querySelector('.detail-banner span').textContent = m.categorie;
   const tags = c.querySelector('.tags');
   m.tags.forEach(function (t) {
     const s = document.createElement('span');
@@ -443,7 +466,7 @@ function ouvrirProfil(id) {
     '<div class="bloc-experiences"><h3>Expériences</h3><p class="experiences-text"></p></div>' +
     '<h3>Portfolio</h3><div class="portfolio">' +
     PORTFOLIO.map(function (p, i) {
-      return '<button type="button" class="thumb" data-index="' + i + '"><img src="' + p.img + '" alt="' + p.titre + '"><span>' + p.titre + '</span></button>';
+      return '<button type="button" class="thumb ' + p.grad + '" data-index="' + i + '"><span>' + p.titre + '</span></button>';
     }).join('') + '</div>' +
     '<h3>Avis clients</h3>' +
     '<div class="card"><p class="stars-line">★★★★★</p><p>« Très professionnelle, travail soigné et livré dans les délais. Je recommande ! »</p><p class="client-line">— Sophie Martin, cliente</p></div>' +
@@ -469,7 +492,7 @@ function ouvrirProfil(id) {
   c.querySelectorAll('.thumb').forEach(function (t) {
     t.addEventListener('click', function () {
       const p = PORTFOLIO[Number(t.getAttribute('data-index'))];
-      if (p) ouvrirLightbox(p.img, p.titre + ' — portfolio de ' + f.nom);
+      if (p) ouvrirLightbox(p.grad, p.titre + ' — portfolio de ' + f.nom);
     });
   });
   document.getElementById('btn-contacter').addEventListener('click', function () { afficherVue('messages'); });
@@ -648,6 +671,9 @@ document.getElementById('form-modifier-profil').addEventListener('submit', funct
    ============================================================ */
 function afficherCandidatures() {
   document.getElementById('candidatures-empty').hidden = candidatures.length !== 0;
+  /* Pastille de la barre latérale : nombre de candidatures reçues */
+  const pastille = document.getElementById('sb-cnt-cand');
+  if (pastille) pastille.textContent = candidatures.length;
   const conteneur = document.getElementById('liste-candidatures');
   conteneur.innerHTML = '';
   candidatures.forEach(function (cand) {
@@ -737,6 +763,13 @@ function entrerDansApp(nomComplet) {
   const prenom = (nomComplet || '').trim().split(' ')[0];
   etat.nomUtilisateur = prenom ? prenom : 'Sara';
   document.getElementById('bonjour').textContent = 'Bonjour, ' + etat.nomUtilisateur;
+  /* La barre latérale affiche aussi le prénom et l'initiale de l'utilisateur */
+  const sbNom = document.getElementById('sb-nom');
+  if (sbNom) sbNom.textContent = nomComplet && nomComplet.trim() ? nomComplet.trim() : etat.nomUtilisateur;
+  const sbAvatar = document.getElementById('sb-avatar');
+  if (sbAvatar) sbAvatar.textContent = etat.nomUtilisateur.charAt(0).toUpperCase();
+  const sbRole = document.getElementById('sb-role-libelle');
+  if (sbRole) sbRole.textContent = etat.role;
   afficherMissions();
   afficherVue('missions');
 }
@@ -781,7 +814,7 @@ afficherVue('bienvenue');
    ============================================================ */
 
 /* ----- 1. Slogan « Connect • Work • Grow » tapé en direct ----- */
-let saisieLancee = false;
+/* saisieLancee est déclaré en haut du fichier (appel précoce possible) */
 function demarrerSaisie() {
   if (saisieLancee) return;
   saisieLancee = true;
@@ -816,7 +849,7 @@ function animerCompteurs() {
 }
 
 /* ----- 3. Révélation douce des blocs marqués .reveal ----- */
-let observateurReveals = null;
+/* observateurReveals est déclaré en haut du fichier (appel précoce possible) */
 function observerReveals(conteneur) {
   const cibles = conteneur.querySelectorAll('.reveal:not(.visible)');
   if (!('IntersectionObserver' in window)) {
@@ -837,10 +870,12 @@ function observerReveals(conteneur) {
 }
 
 /* ----- 4. Visionneuse (lightbox) du portfolio ----- */
-function ouvrirLightbox(src, legende) {
+function ouvrirLightbox(classeDegrade, legende) {
   const lb = document.getElementById('lightbox');
   if (!lb) return;
-  document.getElementById('lightbox-img').src = src;
+  const art = document.getElementById('lightbox-art');
+  art.className = 'lightbox-art ' + (classeDegrade || 'grad-a');
+  art.textContent = (legende || '').split(' — ')[0];
   document.getElementById('lightbox-caption').textContent = legende || '';
   lb.hidden = false;
   requestAnimationFrame(function () { lb.classList.add('open'); });
@@ -866,7 +901,7 @@ function lancerConfetti() {
   const ctx = canvas.getContext('2d');
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  const couleurs = ['#17B8C4', '#0B2A4A', '#F5B041', '#2BD4C0', '#FFFFFF'];
+  const couleurs = ['#7C3AED', '#8B5CF6', '#A78BFA', '#3B1163', '#F5A623', '#FFFFFF'];
   const parts = [];
   for (let i = 0; i < 120; i++) {
     parts.push({
