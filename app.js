@@ -143,6 +143,90 @@ const profilClient = {
 const missionsClient = [];
 
 /* ---------- Navigation entre les vues ---------- */
+/* ---------- Page d'accueil : domaines, missions et freelances à la une ---------- */
+const ICONES_DOMAINES = {
+  'Développement web': '💻', 'Design graphique': '🎨', 'Marketing digital': '📣',
+  'Rédaction et traduction': '✍️', 'Montage vidéo': '🎬', 'Photographie': '📷',
+  'Community management': '👥'
+};
+function afficherAccueil() {
+  /* Les 7 domaines : un clic filtre la vue Missions sur le domaine choisi */
+  const cd = document.getElementById('accueil-domaines');
+  if (cd) {
+    cd.innerHTML = '';
+    DOMAINES.forEach(function (d) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'domaine-card';
+      b.innerHTML = '<span class="domaine-icone ' + classeBanniere(d) + '">' + (ICONES_DOMAINES[d] || '✦') + '</span>' +
+        '<span class="domaine-nom"></span><span class="domaine-lien">Voir les missions →</span>';
+      b.querySelector('.domaine-nom').textContent = d;
+      b.addEventListener('click', function () {
+        etat.categorieMissions = d;
+        etat.page = 1;
+        etat.rechercheMission = '';
+        const champ = document.getElementById('recherche-mission');
+        if (champ) champ.value = '';
+        afficherMissions();
+        afficherVue('missions');
+      });
+      cd.appendChild(b);
+    });
+  }
+  /* Missions à la une : les 3 premières, même carte que la vue Missions */
+  const cm = document.getElementById('accueil-missions');
+  if (cm) {
+    cm.innerHTML = '';
+    missions.slice(0, 3).forEach(function (m) {
+      const carte = document.createElement('article');
+      carte.className = 'card mission-card';
+      carte.innerHTML =
+        '<div class="card-banner ' + classeBanniere(m.categorie) + '"><span>' + m.categorie + '</span></div>' +
+        '<div class="card-top"><div><h4></h4><p class="client-line"></p></div>' +
+        '<span class="price-badge"></span></div>' +
+        '<p class="meta"></p><div class="tags"></div>' +
+        '<button class="btn btn-primary" type="button">Postuler</button>';
+      carte.querySelector('h4').textContent = m.titre;
+      carte.querySelector('.client-line').textContent = m.client + ' • ' + etoiles(m.note);
+      carte.querySelector('.price-badge').textContent = m.budget + ' €';
+      carte.querySelector('.meta').textContent = '⏱ Délai : ' + m.delai + ' • ' + m.categorie;
+      const tags = carte.querySelector('.tags');
+      m.tags.forEach(function (t) {
+        const sp = document.createElement('span');
+        sp.className = 'tag'; sp.textContent = t; tags.appendChild(sp);
+      });
+      carte.addEventListener('click', function () { ouvrirDetail(m.id); });
+      cm.appendChild(carte);
+    });
+  }
+  /* Freelances à la une : les 3 premiers, même carte que la vue Recherche */
+  const cf = document.getElementById('accueil-freelances');
+  if (cf) {
+    cf.innerHTML = '';
+    freelances.slice(0, 3).forEach(function (f) {
+      const carte = document.createElement('article');
+      carte.className = 'card';
+      carte.innerHTML =
+        '<div class="person-row"><div class="avatar"></div><div>' +
+        '<h4></h4><p class="client-line"></p><p class="stars-line"></p></div></div>' +
+        '<div class="tags"></div>' +
+        '<button class="btn btn-primary" type="button">Voir profil</button>';
+      carte.querySelector('.avatar').textContent = initiales(f.nom);
+      carte.querySelector('h4').textContent = f.nom;
+      carte.querySelector('.client-line').textContent = f.metier;
+      carte.querySelector('.stars-line').textContent = etoiles(f.note) + ' (' + f.avis + ' avis)';
+      const tags = carte.querySelector('.tags');
+      f.tags.forEach(function (t) {
+        const sp = document.createElement('span');
+        sp.className = 'tag'; sp.textContent = t; tags.appendChild(sp);
+      });
+      carte.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); ouvrirProfil(f.id); });
+      carte.addEventListener('click', function () { ouvrirProfil(f.id); });
+      cf.appendChild(carte);
+    });
+  }
+}
+
 function afficherVue(nom) {
   document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
   const cible = document.getElementById('view-' + nom);
@@ -167,7 +251,7 @@ function afficherVue(nom) {
   window.scrollTo(0, 0);
   /* Animations : révélations au scroll et compteurs de l'accueil */
   if (cible) observerReveals(cible);
-  if (nom === 'bienvenue') animerCompteurs();
+  if (nom === 'bienvenue') { animerCompteurs(); afficherAccueil(); }
 }
 
 /* Tous les boutons avec data-nav naviguent vers la vue correspondante */
@@ -901,7 +985,7 @@ function lancerConfetti() {
   const ctx = canvas.getContext('2d');
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  const couleurs = ['#7C3AED', '#8B5CF6', '#A78BFA', '#3B1163', '#F5A623', '#FFFFFF'];
+  const couleurs = ['#059669', '#10B981', '#34D399', '#022C22', '#F5A623', '#FFFFFF'];
   const parts = [];
   for (let i = 0; i < 120; i++) {
     parts.push({

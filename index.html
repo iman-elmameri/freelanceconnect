@@ -74,31 +74,96 @@
 
     <!-- ============ VUE : BIENVENUE ============ -->
     <section class="view active" id="view-bienvenue">
-      <div class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-          <div class="logo-badge">F</div>
-          <h1 class="logo-text">Freelance<span>Connect</span></h1>
-          <p class="tagline"><span id="tagline-typed"></span><span class="caret" aria-hidden="true"></span></p>
-          <div class="hero-stats reveal">
-            <div class="stat"><strong class="counter" data-source="missions">0</strong><span>missions</span></div>
-            <div class="stat"><strong class="counter" data-source="freelances">0</strong><span>freelances</span></div>
-            <div class="stat"><strong class="counter" data-source="domaines">0</strong><span>domaines</span></div>
+      <!-- Hero en deux colonnes : texte à gauche, visuel flottant à droite -->
+      <div class="hero2">
+        <div class="hero2-inner">
+          <div class="hero2-left">
+            <div class="hero2-brand">
+              <div class="logo-badge">F</div>
+              <h1 class="logo-text">Freelance<span>Connect</span></h1>
+            </div>
+            <h2 class="hero2-title">Trouvez la mission ou le talent qu'il vous faut.</h2>
+            <p class="tagline"><span id="tagline-typed"></span><span class="caret" aria-hidden="true"></span></p>
+            <div class="hero2-actions">
+              <button type="button" class="btn-hero btn-hero-white" data-nav="missions">Découvrir les missions</button>
+              <button type="button" class="btn-hero btn-hero-ghost" data-nav="inscription">Créer un compte</button>
+            </div>
+            <p class="ou light">Ou continuer avec</p>
+            <div class="social-row">
+              <button class="btn-social" type="button">Google</button>
+              <button class="btn-social" type="button">Apple</button>
+              <button class="btn-social" type="button">Facebook</button>
+            </div>
+            <div class="hero2-stats">
+              <div class="stat2"><strong class="counter" data-source="missions">0</strong><span>missions</span></div>
+              <div class="stat2"><strong class="counter" data-source="freelances">0</strong><span>freelances</span></div>
+              <div class="stat2"><strong class="counter" data-source="domaines">0</strong><span>domaines</span></div>
+            </div>
+          </div>
+          <div class="hero2-right" aria-hidden="true">
+            <div class="float-card fc-mission">
+              <div class="card-banner grad-dev"><span>Développement web</span></div>
+              <div class="card-top"><div><h4>Créer un site e-commerce</h4><p class="client-line">Sophie Martin • ★★★★★ 4,8</p></div><span class="price-badge">800 €</span></div>
+              <p class="meta">⏱ Délai : 2 semaines • Développement web</p>
+            </div>
+            <div class="float-card fc-freelance">
+              <div class="person-row"><div class="avatar">SE</div><div><h4>Sara El Amrani</h4><p class="client-line">Développeuse Web</p><p class="stars-line">★★★★★ 4,9 (32 avis)</p></div></div>
+            </div>
+            <div class="float-card fc-rating">
+              <span class="fc-rating-num">4,9/5</span>
+              <span class="fc-rating-txt">Note moyenne<br>des freelances</span>
+            </div>
           </div>
         </div>
       </div>
-      <div class="view-body center">
-        <h2>Bienvenue !</h2>
-        <p class="subtitle">Trouvez des missions et des freelances</p>
-        <button class="btn btn-dark" data-nav="connexion">Se connecter</button>
-        <button class="btn btn-outline" data-nav="inscription">Créer un compte</button>
-        <p class="ou">Ou continuer avec</p>
-        <div class="social-row">
-          <button class="btn-social" type="button">Google</button>
-          <button class="btn-social" type="button">Apple</button>
-          <button class="btn-social" type="button">Facebook</button>
+
+      <!-- Comment ça marche -->
+      <div class="home-band reveal">
+        <h2>Comment ça marche</h2>
+        <p class="subtitle">Trois étapes simples, du projet à la collaboration.</p>
+        <div class="steps-grid">
+          <div class="step-card"><span class="step-num">1</span><h3>📣 Je publie</h3><p>Le client décrit sa mission, son budget et son délai en quelques minutes.</p></div>
+          <div class="step-card"><span class="step-num">2</span><h3>✋ Je postule</h3><p>Les freelances envoient leur candidature avec leur prix et leur délai proposés.</p></div>
+          <div class="step-card"><span class="step-num">3</span><h3>🤝 On collabore</h3><p>Le client choisit le bon profil, la mission démarre, puis chacun laisse son avis.</p></div>
         </div>
       </div>
+
+      <!-- Domaines -->
+      <div class="home-section reveal">
+        <h2>Nos domaines d'expertise</h2>
+        <p class="subtitle">Sept domaines pour trouver la mission ou le talent qu'il vous faut.</p>
+        <div class="home-grid domaines-grid" id="accueil-domaines"></div>
+      </div>
+
+      <!-- Missions à la une -->
+      <div class="home-section reveal">
+        <h2>Missions à la une</h2>
+        <p class="subtitle">Les dernières missions publiées par nos clients.</p>
+        <div class="home-grid" id="accueil-missions"></div>
+      </div>
+
+      <!-- Freelances à la une -->
+      <div class="home-section reveal">
+        <h2>Freelances à la une</h2>
+        <p class="subtitle">Des talents vérifiés, prêts à démarrer votre projet.</p>
+        <div class="home-grid" id="accueil-freelances"></div>
+      </div>
+
+      <!-- Appel à l'action final -->
+      <div class="cta-band reveal">
+        <h2>Prêt à lancer votre prochain projet ?</h2>
+        <p>Rejoignez FreelanceConnect dès aujourd'hui : publiez une mission ou proposez vos services.</p>
+        <div class="hero2-actions center">
+          <button type="button" class="btn-hero btn-hero-white" data-nav="inscription">Créer un compte gratuit</button>
+          <button type="button" class="btn-hero btn-hero-ghost" data-nav="missions">Découvrir les missions</button>
+        </div>
+      </div>
+
+      <footer class="home-footer">
+        <p class="mini-logo">Freelance<span>Connect</span></p>
+        <p>Connect • Work • Grow — la plateforme qui connecte les talents et les projets.</p>
+        <p class="muted">© 2026 FreelanceConnect — Projet de formation.</p>
+      </footer>
     </section>
 
     <!-- ============ VUE : INSCRIPTION ============ -->

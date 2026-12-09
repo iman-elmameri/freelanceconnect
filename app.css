@@ -13,8 +13,8 @@
 /* ---------- Fond de la page : dégradé violet foncé ---------- */
 body.app-mode {
   background:
-    radial-gradient(1200px 600px at 50% -10%, rgba(139, 92, 246, 0.35), transparent 60%),
-    linear-gradient(160deg, #4C1D95 0%, #3B1163 45%, #2A0A47 100%);
+    radial-gradient(1200px 600px at 50% -10%, rgba(16,185,129, 0.35), transparent 60%),
+    linear-gradient(160deg, #064E3B 0%, #022C22 45%, #011A14 100%);
   background-attachment: fixed;
 }
 
@@ -71,8 +71,8 @@ body.app-mode .bottom-nav:not([hidden]) {
   gap: 2px;
   padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(120deg, var(--violet-fonce), var(--violet-fonce-2));
-  box-shadow: 0 -4px 20px rgba(42, 10, 71, 0.45);
-  border-top: 1px solid rgba(167, 139, 250, 0.35);
+  box-shadow: 0 -4px 20px rgba(1,26,20, 0.45);
+  border-top: 1px solid rgba(52,211,153, 0.35);
 }
 /* Le logo texte n'a pas sa place dans une barre d'onglets */
 body.app-mode .nav-logo { display: none; }
@@ -90,13 +90,13 @@ body.app-mode .bottom-nav button {
   cursor: pointer;
   border-radius: 12px;
   font-family: inherit;
-  color: #D9D2F5;
+  color: #A7F3D0;
   font-size: 0.7rem;
   font-weight: 600;
   white-space: nowrap;
 }
 body.app-mode .bottom-nav button span { font-size: 1.2rem; line-height: 1; }
-body.app-mode .bottom-nav button.active { color: #fff; background: rgba(139, 92, 246, 0.35); }
+body.app-mode .bottom-nav button.active { color: #fff; background: rgba(16,185,129, 0.35); }
 
 /* ---------- Grilles de cartes : UNE seule colonne ---------- */
 body.app-mode #liste-missions,
@@ -129,3 +129,16 @@ body.app-mode .toast-wrap { bottom: 92px; }
 
 /* ---------- Visionneuse : dégradé adapté à la largeur du téléphone ---------- */
 body.app-mode .lightbox-art { width: 94vw; }
+
+/* ---------- Nouvelle page d'accueil : empilée dans la colonne téléphone ---------- */
+body.app-mode .hero2-inner { grid-template-columns: 1fr; gap: 30px; padding: 38px 20px 44px; }
+body.app-mode .hero2-title { font-size: 1.65rem; }
+body.app-mode .hero2-right { min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+body.app-mode .float-card { position: relative; width: 100%; inset: auto; animation: none; }
+body.app-mode .fc-rating { align-self: flex-start; }
+body.app-mode .hero2 .social-row { max-width: none; }
+body.app-mode .home-band, body.app-mode .home-section { padding: 32px 18px 4px; }
+body.app-mode .steps-grid, body.app-mode .home-grid { grid-template-columns: 1fr; }
+body.app-mode .domaines-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.app-mode .cta-band { width: calc(100% - 36px); padding: 34px 18px 38px; }
+body.app-mode .hero2-actions .btn-hero { flex: 1; text-align: center; }
