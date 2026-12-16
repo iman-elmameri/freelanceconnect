@@ -1038,3 +1038,23 @@ textarea { resize: vertical; }
 #view-bienvenue .home-search{margin-left:auto;margin-right:auto;width:100%}
 
 #view-bienvenue .hero2-left{width:100%}
+
+/* Finition globale : beau, propre, professionnel */
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;color:#12352a}
+h1,h2,h3{letter-spacing:-.02em;color:#064e3b}
+.view-body{max-width:1180px}
+.card{border:1.5px solid #d1fae5;border-radius:20px;box-shadow:0 8px 24px rgba(6,78,59,.08);padding:22px}
+.btn-primary,.btn-hero-white{background:linear-gradient(120deg,#059669,#10b981);border:none;border-radius:999px;font-weight:700}
+.btn-refuse{border-radius:999px}
+.chip{border-radius:999px;border:1.5px solid #a7f3d0;background:#fff;color:#065f46;font-weight:600;padding:8px 16px}
+.chip.active{background:#059669;color:#fff;border-color:#059669}
+input,textarea,select{border:1.5px solid #d1fae5 !important;border-radius:14px !important;padding:12px 16px !important}
+input:focus,textarea:focus,select:focus{outline:2px solid #34d399;outline-offset:1px}
+.sidebar{background:linear-gradient(180deg,#064e3b,#022c22)}
+.sb-item{border-radius:12px}
+.sb-item:hover{background:rgba(52,211,153,.18)}
+.topbar{backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(6,78,59,.08)}
+.avatar{background:linear-gradient(135deg,#059669,#34d399);color:#fff;font-weight:800}
+.status{border-radius:999px;padding:4px 12px;font-weight:700}
+.price-badge{background:#d1fae5;color:#065f46;border-radius:999px;padding:5px 12px;font-weight:800}
+.tag{background:#ecfdf5;color:#065f46;border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:600}
