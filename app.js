@@ -21,6 +21,31 @@ const DOMAINES = [
   'Community management'
 ];
 
+/* Synonymes (anglais / formes courtes) → catégorie du filtre.
+   Ex. « Web Development », « dev web » ou « programming » écrits dans
+   « Ou écrivez votre domaine » sont rangés sous « Développement web »,
+   pour que le filtre par catégorie retrouve la mission. */
+const SYNONYMES_CATEGORIES = {
+  'Développement web': ['web development', 'dev web', 'developpement web', 'development', 'programming', 'coding', 'web developer', 'full stack', 'frontend', 'backend'],
+  'Design graphique': ['graphic design', 'design', 'logo design', 'branding', 'ui design', 'ux design'],
+  'Marketing digital': ['digital marketing', 'marketing', 'seo', 'advertising', 'ads'],
+  'Rédaction et traduction': ['writing', 'translation', 'copywriting', 'redaction', 'traduction', 'content writing'],
+  'Montage vidéo': ['video editing', 'video', 'montage video', 'editing'],
+  'Photographie': ['photography', 'photo', 'photographer'],
+  'Community management': ['community manager', 'social media', 'social media management']
+};
+function normaliserTexte(s) {
+  return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
+function categorieDepuisDomaine(domaine) {
+  const d = normaliserTexte(domaine);
+  for (const cat of DOMAINES) {
+    if (normaliserTexte(cat) === d) return cat;
+    if ((SYNONYMES_CATEGORIES[cat] || []).some(function (syn) { return normaliserTexte(syn) === d; })) return cat;
+  }
+  return domaine; /* domaine libre inconnu : on le garde tel quel */
+}
+
 /* ---------- Dégradés violets (aucune photo : bannières dégradées) ---------- */
 /* Une classe de dégradé par grande catégorie de mission (charte violette) */
 const GRADIENTS_CATEGORIES = {
@@ -107,9 +132,9 @@ const freelances = [
 
 /* ---------- Données : les candidatures reçues (vue Client) ---------- */
 const candidatures = [
-  { nom: 'Sara El Amrani', metier: 'Développeuse Web', prix: 750, delai: '12 jours', message: 'Bonjour, je suis développeuse web et j’ai déjà réalisé plusieurs boutiques en ligne. Je peux commencer dès lundi.', statut: 'En attente' },
-  { nom: 'Karim Haddad', metier: 'Designer', prix: 800, delai: '2 semaines', message: 'Bonjour, designer spécialisé e-commerce, je propose aussi une maquette gratuite avant de commencer.', statut: 'En attente' },
-  { nom: 'Lina Benali', metier: 'Développeuse', prix: 700, delai: '10 jours', message: 'Bonjour, disponible immédiatement, je vous propose un délai court et un suivi quotidien de l’avancement.', statut: 'En attente' }
+  { nom: 'Sara El Amrani', metier: 'Développeuse Web', freelanceId: 1, note: 4.9, tags: ['React', 'Laravel', 'WordPress'], prix: 750, delai: '12 jours', message: 'Bonjour, je suis développeuse web et j’ai déjà réalisé plusieurs boutiques en ligne. Je peux commencer dès lundi.', statut: 'En attente' },
+  { nom: 'Karim Haddad', metier: 'Designer', freelanceId: 2, note: 4.8, tags: ['Photoshop', 'Illustrator', 'Branding'], prix: 800, delai: '2 semaines', message: 'Bonjour, designer spécialisé e-commerce, je propose aussi une maquette gratuite avant de commencer.', statut: 'En attente' },
+  { nom: 'Lina Benali', metier: 'Développeuse', freelanceId: 3, note: 4.8, tags: ['JavaScript', 'PHP', 'MySQL'], prix: 700, delai: '10 jours', message: 'Bonjour, disponible immédiatement, je vous propose un délai court et un suivi quotidien de l’avancement.', statut: 'En attente' }
 ];
 
 /* ---------- État de l’application ---------- */
@@ -291,7 +316,10 @@ function construireChips(conteneurId, actif, auClic, avecToutes) {
 function missionsFiltrees() {
   return missions.filter(function (m) {
     const okCat = etat.categorieMissions === 'Toutes' || m.categorie === etat.categorieMissions;
-    const okRecherche = m.titre.toLowerCase().indexOf(etat.rechercheMission.toLowerCase()) !== -1;
+    const terme = etat.rechercheMission.toLowerCase();
+    const okRecherche = m.titre.toLowerCase().indexOf(terme) !== -1 ||
+      normaliserTexte(m.categorie).indexOf(normaliserTexte(terme)) !== -1 ||
+      (SYNONYMES_CATEGORIES[m.categorie] || []).some(function (syn) { return normaliserTexte(syn).indexOf(normaliserTexte(terme)) !== -1; });
     return okCat && okRecherche;
   });
 }
@@ -455,7 +483,7 @@ document.getElementById('form-publier').addEventListener('submit', function (e) 
   const budget = document.getElementById('pub-budget').value.trim();
   const delai = document.getElementById('pub-delai').value.trim();
   const erreur = document.getElementById('pub-error');
-  const categorie = domaineLibre || etat.categoriePublier;
+  const categorie = domaineLibre ? categorieDepuisDomaine(domaineLibre) : etat.categoriePublier;
   if (!titre || !categorie || !description || !budget || !delai) {
     erreur.textContent = 'Merci de remplir tous les champs et de choisir une catégorie (ou d’écrire votre domaine).';
     return;
@@ -753,25 +781,50 @@ document.getElementById('form-modifier-profil').addEventListener('submit', funct
 /* ============================================================
    VUE CANDIDATURES REÇUES (espace Client)
    ============================================================ */
+let triCandidatures = null;
+function delaiEnJours(delai) {
+  const n = parseInt(delai, 10) || 999;
+  return /semaine/.test(delai) ? n * 7 : /mois/.test(delai) ? n * 30 : n;
+}
 function afficherCandidatures() {
   document.getElementById('candidatures-empty').hidden = candidatures.length !== 0;
-  /* Pastille de la barre latérale : nombre de candidatures reçues */
   const pastille = document.getElementById('sb-cnt-cand');
   if (pastille) pastille.textContent = candidatures.length;
+  /* Barre de tri (UX : comparer les candidatures) */
+  document.querySelectorAll('#tri-candidatures button').forEach(function (b) {
+    b.classList.toggle('actif', b.getAttribute('data-tri') === triCandidatures);
+    b.onclick = function () { triCandidatures = b.getAttribute('data-tri'); afficherCandidatures(); };
+  });
+  const liste = candidatures.slice();
+  if (triCandidatures === 'prix') liste.sort(function (a, b) { return a.prix - b.prix; });
+  if (triCandidatures === 'delai') liste.sort(function (a, b) { return delaiEnJours(a.delai) - delaiEnJours(b.delai); });
+  if (triCandidatures === 'note') liste.sort(function (a, b) { return (b.note || 0) - (a.note || 0); });
+  const meilleurPrix = Math.min.apply(null, candidatures.map(function (c) { return c.prix; }));
+  const plusRapide = Math.min.apply(null, candidatures.map(function (c) { return delaiEnJours(c.delai); }));
   const conteneur = document.getElementById('liste-candidatures');
   conteneur.innerHTML = '';
-  candidatures.forEach(function (cand) {
+  liste.forEach(function (cand) {
     const carte = document.createElement('article');
     carte.className = 'card';
+    const badges = (cand.prix === meilleurPrix ? '<span class="badge-ux">Meilleur prix</span>' : '') +
+      (delaiEnJours(cand.delai) === plusRapide ? '<span class="badge-ux">Plus rapide</span>' : '');
     carte.innerHTML =
       '<div class="person-row"><div class="avatar"></div><div><h4></h4><p class="client-line"></p></div></div>' +
-      '<p class="meta prix"></p><p class="desc"></p><span class="status"></span>' +
+      '<div class="badges-ux">' + badges + '</div>' +
+      '<p class="meta prix"></p><p class="meta note-ligne"></p><div class="tags-ligne"></div>' +
+      '<p class="desc"></p><span class="status"></span>' +
       '<div class="card-actions"><button class="btn btn-primary small" type="button">Accepter</button>' +
-      '<button class="btn-refuse" type="button">Refuser</button></div>';
+      '<button class="btn-refuse" type="button">Refuser</button>' +
+      '<button class="btn-voir-profil" type="button">Voir profil</button></div>';
     carte.querySelector('.avatar').textContent = initiales(cand.nom);
     carte.querySelector('h4').textContent = cand.nom;
     carte.querySelector('.client-line').textContent = cand.metier;
     carte.querySelector('.prix').textContent = '💰 Prix proposé : ' + cand.prix + ' € • ⏱ Délai proposé : ' + cand.delai;
+    carte.querySelector('.note-ligne').textContent = cand.note ? '★ ' + String(cand.note).replace('.', ',') : '';
+    const tagsZone = carte.querySelector('.tags-ligne');
+    (cand.tags || []).forEach(function (t) {
+      const sp = document.createElement('span'); sp.className = 'tag-ux'; sp.textContent = t; tagsZone.appendChild(sp);
+    });
     carte.querySelector('.desc').textContent = '« ' + cand.message + ' »';
     const badge = carte.querySelector('.status');
     function majBadge() {
@@ -782,6 +835,7 @@ function afficherCandidatures() {
     const boutons = carte.querySelectorAll('.card-actions button');
     boutons[0].addEventListener('click', function () { cand.statut = 'Acceptée'; majBadge(); afficherToast('Candidature de ' + cand.nom + ' acceptée'); });
     boutons[1].addEventListener('click', function () { cand.statut = 'Refusée'; majBadge(); afficherToast('Candidature de ' + cand.nom + ' refusée'); });
+    boutons[2].addEventListener('click', function () { if (cand.freelanceId) ouvrirProfil(cand.freelanceId); });
     conteneur.appendChild(carte);
   });
 }
