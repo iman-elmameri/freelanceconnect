@@ -998,7 +998,7 @@ textarea { resize: vertical; }
 #view-bienvenue .hero2{background:linear-gradient(135deg,#FBF3DF 0%,#EDE0BE 55%,#E8D5A3 100%);border-radius:0 0 36px 36px}
 #view-bienvenue .hero2-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;max-width:1180px;margin:0 auto;padding:64px 32px 72px}
 #view-bienvenue .hero2-title{color:#111111;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.08;letter-spacing:-.02em}
-#view-bienvenue .tagline{color:#047857;font-size:1.15rem;min-height:1.6em}
+#view-bienvenue .tagline{color:#B8860B;font-size:1.15rem;min-height:1.6em}
 #view-bienvenue .logo-text{color:#111111}
 #view-bienvenue .hero-stats{color:#7A5C00}
 #view-bienvenue .hero-stats strong{color:#111111}
@@ -1044,7 +1044,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Aria
 h1,h2,h3{letter-spacing:-.02em;color:#111111}
 .view-body{max-width:1180px}
 .card{border:1.5px solid #EDE0BE;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:22px}
-.btn-primary,.btn-hero-white{background:linear-gradient(120deg,#B8860B,#10b981);border:none;border-radius:999px;font-weight:700}
+.btn-primary,.btn-hero-white{background:linear-gradient(120deg,#B8860B,#D4AF37);border:none;border-radius:999px;font-weight:700}
 .btn-refuse{border-radius:999px}
 .chip{border-radius:999px;border:1.5px solid #E8D5A3;background:#fff;color:#7A5C00;font-weight:600;padding:8px 16px}
 .chip.active{background:#B8860B;color:#fff;border-color:#B8860B}
@@ -1067,3 +1067,5 @@ input:focus,textarea:focus,select:focus{outline:2px solid #D4AF37;outline-offset
 
 .btn-supprimer{background:#fef2f2;color:#dc2626;border:1.5px solid #fecaca;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;font-family:inherit}
 .btn-supprimer:hover{background:#dc2626;color:#fff}
+
+.sidebar{background:linear-gradient(180deg,#1a1a1a,#000)}

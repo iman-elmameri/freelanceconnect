@@ -1087,7 +1087,7 @@ function lancerConfetti() {
   const ctx = canvas.getContext('2d');
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  const couleurs = ['#059669', '#10B981', '#34D399', '#022C22', '#F5A623', '#FFFFFF'];
+  const couleurs = ['#B8860B', '#D4AF37', '#111111', '#F5E6C4', '#FFFFFF'];
   const parts = [];
   for (let i = 0; i < 120; i++) {
     parts.push({
