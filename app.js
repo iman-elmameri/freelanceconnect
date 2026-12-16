@@ -1391,3 +1391,5 @@ if (clocheNotifications) {
     afficherVue('missions');
   });
 })();
+
+document.querySelectorAll('[data-recherche]').forEach(function(b){b.addEventListener('click',function(){const q=b.getAttribute('data-recherche');etat.rechercheMission=q;etat.categorieMissions='Toutes';etat.page=1;const c=document.getElementById('recherche-mission');if(c)c.value=q;afficherMissions();afficherVue('missions');});});

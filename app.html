@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FreelanceConnect — Connect • Work • Grow</title>
-<link rel="stylesheet" href="style.css?v=20261216o">
-<link rel="stylesheet" href="app.css?v=20261216o">
+<link rel="stylesheet" href="style.css?v=20261216p">
+<link rel="stylesheet" href="app.css?v=20261216p">
 </head>
 <body>
 
@@ -79,21 +79,28 @@
       <div class="hero2">
         <div class="hero2-inner">
           <div class="hero2-left">
-            <div class="hero2-brand">
-              <div class="logo-badge">F</div>
-              <h1 class="logo-text">Freelance<span>Connect</span></h1>
-            </div>
-            <h2 class="hero2-title">Trouvez la mission ou le talent qu'il vous faut.</h2>
+            <p class="hero-badge">● Plateforme freelance</p>
+            <h2 class="hero2-title">Trouvez la <span>mission</span> ou le <span>talent</span> qu'il vous faut</h2>
+            <p class="hero-sub">Des projets concrets et des freelances vérifiés, pour avancer plus vite, en toute confiance.</p>
             <p class="tagline"><span id="tagline-typed"></span><span class="caret" aria-hidden="true"></span></p>
+            <form class="home-search" id="home-search-form">
+              <input type="search" id="home-search" placeholder="Rechercher une mission, un freelance, une compétence…">
+              <button type="submit">Rechercher</button>
+            </form>
+            <div class="populaire"><span>Populaire :</span><button type="button" data-recherche="React">React</button><button type="button" data-recherche="logo">Logo</button><button type="button" data-recherche="SEO">Rédaction SEO</button><button type="button" data-recherche="vidéo">Montage vidéo</button></div>
             <div class="hero2-actions">
               <button type="button" class="btn-hero btn-hero-white" data-nav="missions">Découvrir les missions</button>
               <button type="button" class="btn-hero btn-hero-ghost" data-nav="inscription">Créer un compte</button>
             </div>
             <div class="hero-stats"><span><strong data-compteur="missions">0</strong> missions</span><span><strong data-compteur="freelances">0</strong> freelances</span><span><strong data-compteur="domaines">0</strong> domaines</span></div>
-            <form class="home-search" id="home-search-form">
-              <input type="search" id="home-search" placeholder="Rechercher une mission, un domaine…">
-              <button type="submit">Rechercher</button>
-            </form>
+          </div>
+          <div class="hero2-visual">
+            <div class="apercu-card">
+              <div class="apercu-head"><span>Aperçu</span><span class="en-ligne">● En ligne</span></div>
+              <div class="apercu-mission"><div><h4>Créer un site e-commerce</h4><p>Développement web</p><p class="tags"><span class="tag">React</span> <span class="tag">Laravel</span></p></div><strong>800 €</strong></div>
+              <div class="apercu-freelance"><div class="avatar">SE</div><div><h4>Sara El Amrani ✓</h4><p>Développeuse Web • ★ 4,9</p><p class="tags"><span class="tag">React</span> <span class="tag">Laravel</span></p></div><button type="button" class="btn-hero btn-hero-white" data-nav="recherche">Voir le profil</button></div>
+            </div>
+            <div class="apercu-badge">🛡 Paiement sécurisé</div>
           </div>
         </div>
       </div>
@@ -455,6 +462,6 @@
 <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 <canvas id="confetti-canvas"></canvas>
 
-<script src="app.js?v=20261216o"></script>
+<script src="app.js?v=20261216p"></script>
 </body>
 </html>
