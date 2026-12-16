@@ -1058,3 +1058,6 @@ input:focus,textarea:focus,select:focus{outline:2px solid #34d399;outline-offset
 .status{border-radius:999px;padding:4px 12px;font-weight:700}
 .price-badge{background:#d1fae5;color:#065f46;border-radius:999px;padding:5px 12px;font-weight:800}
 .tag{background:#ecfdf5;color:#065f46;border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:600}
+#view-bienvenue .logo-badge{background:#059669;color:#fff}
+#view-bienvenue .logo-text{color:#064e3b}
+#view-bienvenue .logo-text span{color:#059669}
