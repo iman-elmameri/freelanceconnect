@@ -1098,3 +1098,6 @@ body{background:#fff}
 .apercu-freelance .btn-hero{margin-left:auto;padding:10px 18px}
 .apercu-badge{margin-top:14px;display:inline-block;background:#fff;border:1.5px solid #E4EBE4;border-radius:16px;padding:12px 18px;font-weight:700;box-shadow:0 12px 28px rgba(0,30,0,.12)}
 @media(max-width:900px){#view-bienvenue .hero2-inner{grid-template-columns:1fr;padding:42px 20px}}
+.apercu-card,.apercu-card h4,.apercu-card p,.apercu-badge{color:#001E00 !important}
+.apercu-card p{color:#3D4A3D !important}
+.apercu-head{color:#5E6D55 !important}
