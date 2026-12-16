@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FreelanceConnect — Connect • Work • Grow</title>
-<link rel="stylesheet" href="style.css?v=20261216q">
+<link rel="stylesheet" href="style.css?v=20261216r">
 </head>
 <body>
 
@@ -30,14 +30,18 @@
     <div class="sb-logo"><div class="logo-badge">F</div><span>FreelanceConnect</span></div>
     <div class="sb-role">Espace <span id="sb-role-libelle">Freelancer</span></div>
     <nav class="sb-nav">
-      <button type="button" class="sb-item" data-nav="missions"><svg class="ic"><use href="#i-brief"/></svg>Missions</button>
+      <div class="sb-section">Espace Freelance</div>
+      <button type="button" class="sb-item" data-nav="missions"><svg class="ic"><use href="#i-brief"/></svg>Missions disponibles</button>
+      <button type="button" class="sb-item" data-nav="profil"><svg class="ic"><use href="#i-user"/></svg>Profil Freelancer</button>
+      <button type="button" class="sb-item" data-nav="messages"><svg class="ic"><use href="#i-mail"/></svg>Messages</button>
+      <div class="sb-section">Espace Client</div>
       <button type="button" class="sb-item" data-nav="publier"><svg class="ic"><use href="#i-plus"/></svg>Publier une mission</button>
       <button type="button" class="sb-item" data-nav="candidatures"><svg class="ic"><use href="#i-file"/></svg>Candidatures reçues<span class="cnt" id="sb-cnt-cand">3</span></button>
       <button type="button" class="sb-item" data-nav="recherche"><svg class="ic"><use href="#i-search"/></svg>Trouver un freelance</button>
+      <button type="button" class="sb-item" data-nav="profil-client"><svg class="ic"><use href="#i-users"/></svg>Profil Client</button>
       <button type="button" class="sb-item" data-nav="messages"><svg class="ic"><use href="#i-mail"/></svg>Messages</button>
-      <button type="button" class="sb-item" data-nav="profil"><svg class="ic"><use href="#i-user"/></svg>Mon profil</button>
-      <button type="button" class="sb-item" data-nav="profil-client"><svg class="ic"><use href="#i-users"/></svg>Profil client</button>
-      <button type="button" class="sb-item" data-nav="evaluation"><svg class="ic"><use href="#i-star"/></svg>Évaluer</button>
+      <button type="button" class="sb-item" data-nav="evaluation"><svg class="ic"><use href="#i-star"/></svg>Évaluation</button>
+      <div class="sb-section">Compte</div>
       <button type="button" class="sb-item" data-nav="bienvenue"><svg class="ic"><use href="#i-out"/></svg>Déconnexion</button>
     </nav>
     <div class="sb-user">
@@ -55,7 +59,8 @@
       <nav class="navlinks">
         <button type="button" class="on" data-nav="bienvenue">Accueil</button>
         <button type="button" data-nav="missions">Missions</button>
-        <button type="button" data-nav="recherche">Freelancers</button>
+        <button type="button" data-nav="missions">Espace Freelance</button>
+        <button type="button" data-nav="profil-client">Espace Client</button>
       </nav>
       <div class="top-actions">
         <button type="button" class="btn btn-outline small" data-nav="connexion">Connexion</button>
@@ -461,6 +466,6 @@
 <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 <canvas id="confetti-canvas"></canvas>
 
-<script src="app.js?v=20261216q"></script>
+<script src="app.js?v=20261216r"></script>
 </body>
 </html>

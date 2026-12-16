@@ -1101,3 +1101,6 @@ body{background:#fff}
 .apercu-card,.apercu-card h4,.apercu-card p,.apercu-badge{color:#001E00 !important}
 .apercu-card p{color:#3D4A3D !important}
 .apercu-head{color:#5E6D55 !important}
+
+.sb-section{color:#8FE388;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:18px 12px 8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
+.sb-section:first-child{border-top:none;padding-top:0;margin-top:4px}
