@@ -669,12 +669,34 @@ function afficherMissionsClient() {
     ligne.className = 'card mission-row';
     ligne.innerHTML =
       '<div><h4></h4><p class="client-line"></p></div>' +
-      '<span class="status">En cours</span>';
+      '<span class="status">En cours</span>' +
+      '<button type="button" class="btn-supprimer">🗑 Supprimer</button>';
     ligne.querySelector('h4').textContent = m.titre;
     ligne.querySelector('.client-line').textContent = 'Budget : ' + m.budget + ' € • Délai : ' + m.delai;
+    ligne.querySelector('.btn-supprimer').addEventListener('click', function () {
+      supprimerMission(m.titre, ligne);
+    });
     conteneur.appendChild(ligne);
   });
 }
+
+/* Supprimer une mission : confirmation, retrait de la liste et des missions */
+function supprimerMission(titre, ligne) {
+  if (!confirm('Supprimer la mission « ' + titre + ' » ?')) return;
+  const i = missions.findIndex(function (m) { return m.titre === titre; });
+  if (i >= 0) missions.splice(i, 1);
+  const j = missionsClient.findIndex(function (m) { return m.titre === titre; });
+  if (j >= 0) missionsClient.splice(j, 1);
+  if (ligne) ligne.remove();
+  afficherMissions();
+  afficherAccueil();
+  afficherToast('Mission supprimée ✓');
+}
+document.querySelectorAll('[data-supprimer-mission]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    supprimerMission(b.getAttribute('data-supprimer-mission'), b.closest('.mission-row'));
+  });
+});
 
 document.getElementById('btn-modifier-profil-client').addEventListener('click', function () { ouvrirModifierProfil('client'); });
 

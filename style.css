@@ -1064,3 +1064,6 @@ input:focus,textarea:focus,select:focus{outline:2px solid #34d399;outline-offset
 
 .domaine-plus{border-style:dashed !important;align-items:center;text-align:center}
 .domaine-plus .domaine-icone{background:#059669;color:#fff;font-size:1.8rem;font-weight:800}
+
+.btn-supprimer{background:#fef2f2;color:#dc2626;border:1.5px solid #fecaca;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-supprimer:hover{background:#dc2626;color:#fff}
