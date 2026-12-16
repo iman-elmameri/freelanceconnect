@@ -1344,3 +1344,19 @@ if (clocheNotifications) {
     }, 45);
   });
 })();
+
+/* Recherche depuis l'accueil → missions filtrées */
+(function () {
+  const form = document.getElementById('home-search-form');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const q = document.getElementById('home-search').value.trim();
+    etat.rechercheMission = q;
+    const champ = document.getElementById('recherche-mission');
+    if (champ) champ.value = q;
+    etat.page = 1;
+    afficherMissions();
+    afficherVue('missions');
+  });
+})();

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FreelanceConnect — Connect • Work • Grow</title>
-<link rel="stylesheet" href="style.css?v=20261216b">
+<link rel="stylesheet" href="style.css?v=20261216c">
 </head>
 <body>
 
@@ -89,12 +89,23 @@
               <button type="button" class="btn-hero btn-hero-ghost" data-nav="inscription">Créer un compte</button>
             </div>
             <div class="hero-stats"><span><strong data-compteur="missions">0</strong> missions</span><span><strong data-compteur="freelances">0</strong> freelances</span><span><strong data-compteur="domaines">0</strong> domaines</span></div>
-            <p class="ou light">Ou continuer avec</p>
-            <div class="social-row">
-              <button class="btn-social" type="button">Google</button>
-              <button class="btn-social" type="button">Apple</button>
-              <button class="btn-social" type="button">Facebook</button>
+            <form class="home-search" id="home-search-form">
+              <input type="search" id="home-search" placeholder="Rechercher une mission, un domaine…">
+              <button type="submit">Rechercher</button>
+            </form>
+          </div>
+          <div class="hero2-visual" aria-hidden="true">
+            <div class="visual-card visual-mission">
+              <span class="visual-tag">Développement web</span>
+              <h3>Créer un site e-commerce</h3>
+              <p>Sophie Martin • ★ 4,8</p>
+              <div class="visual-row"><strong>800 €</strong><span>⏱ 2 semaines</span></div>
             </div>
+            <div class="visual-card visual-freelance">
+              <div class="person-row"><div class="avatar">SE</div><div><h4>Sara El Amrani</h4><p class="client-line">Développeuse Web • ★ 4,9</p></div></div>
+              <div class="tags"><span class="tag">React</span><span class="tag">Laravel</span></div>
+            </div>
+            <div class="visual-badge">✓ Candidature acceptée</div>
           </div>
         </div>
       </div>
@@ -453,6 +464,6 @@
 <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 <canvas id="confetti-canvas"></canvas>
 
-<script src="app.js?v=20261216b"></script>
+<script src="app.js?v=20261216c"></script>
 </body>
 </html>
