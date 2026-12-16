@@ -187,8 +187,10 @@ function afficherAccueil() {
       b.type = 'button';
       b.className = 'domaine-card';
       b.innerHTML = '<span class="domaine-icone ' + classeBanniere(d) + '">' + (ICONES_DOMAINES[d] || '✦') + '</span>' +
-        '<span class="domaine-nom"></span><span class="domaine-lien">Voir les missions →</span>';
+        '<span class="domaine-nom"></span><span class="domaine-lien"></span>';
       b.querySelector('.domaine-nom').textContent = d;
+      const nb = missions.filter(function (m) { return m.categorie === d; }).length;
+      b.querySelector('.domaine-lien').textContent = nb + (nb > 1 ? ' missions' : ' mission') + ' →';
       b.addEventListener('click', function () {
         etat.categorieMissions = d;
         etat.page = 1;
