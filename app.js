@@ -21,6 +21,9 @@ const DOMAINES = [
   'Community management'
 ];
 
+/* Domaines supplémentaires, affichés avec le bouton « + » du filtre */
+const AUTRES_DOMAINES = ['Coaching', 'Traduction', 'Data & IA', 'E-commerce', 'Architecture', 'Santé & bien-être', 'Éducation', 'Finance'];
+
 /* Synonymes (anglais / formes courtes) → catégorie du filtre.
    Ex. « Web Development », « dev web » ou « programming » écrits dans
    « Ou écrivez votre domaine » sont rangés sous « Développement web »,
@@ -296,10 +299,13 @@ function initiales(nom) {
 function etoiles(note) {
   return '★ ' + String(note).replace('.', ',');
 }
+const chipsEtendus = {};
 function construireChips(conteneurId, actif, auClic, avecToutes) {
   const conteneur = document.getElementById(conteneurId);
   conteneur.innerHTML = '';
-  const liste = avecToutes ? ['Toutes'].concat(DOMAINES) : DOMAINES;
+  const etendu = !!chipsEtendus[conteneurId];
+  const domaines = etendu ? DOMAINES.concat(AUTRES_DOMAINES) : DOMAINES;
+  const liste = avecToutes ? ['Toutes'].concat(domaines) : domaines;
   liste.forEach(function (d) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -308,6 +314,17 @@ function construireChips(conteneurId, actif, auClic, avecToutes) {
     b.addEventListener('click', function () { auClic(d); });
     conteneur.appendChild(b);
   });
+  /* Bouton « + » : affiche les autres domaines du filtre */
+  const plus = document.createElement('button');
+  plus.type = 'button';
+  plus.className = 'chip chip-plus';
+  plus.textContent = etendu ? '− Moins' : '+ Autres domaines';
+  plus.setAttribute('aria-label', etendu ? 'Masquer les autres domaines' : 'Afficher les autres domaines');
+  plus.addEventListener('click', function () {
+    chipsEtendus[conteneurId] = !etendu;
+    construireChips(conteneurId, actif, auClic, avecToutes);
+  });
+  conteneur.appendChild(plus);
 }
 
 /* ============================================================
