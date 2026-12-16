@@ -1329,3 +1329,18 @@ if (clocheNotifications) {
     }
   });
 }
+
+/* Compteurs animés de l'accueil (données réelles) */
+(function () {
+  const valeurs = { missions: missions.length, freelances: freelances.length, domaines: DOMAINES.length + AUTRES_DOMAINES.length };
+  document.querySelectorAll('[data-compteur]').forEach(function (el) {
+    const cible = valeurs[el.getAttribute('data-compteur')] || 0;
+    let n = 0;
+    const pas = Math.max(1, Math.round(cible / 24));
+    const timer = setInterval(function () {
+      n += pas;
+      if (n >= cible) { n = cible; clearInterval(timer); }
+      el.textContent = n;
+    }, 45);
+  });
+})();
