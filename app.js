@@ -182,7 +182,7 @@ function afficherAccueil() {
   const cd = document.getElementById('accueil-domaines');
   if (cd) {
     cd.innerHTML = '';
-    DOMAINES.forEach(function (d) {
+    DOMAINES.concat(AUTRES_DOMAINES).forEach(function (d) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'domaine-card';
