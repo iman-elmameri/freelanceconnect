@@ -182,7 +182,8 @@ function afficherAccueil() {
   const cd = document.getElementById('accueil-domaines');
   if (cd) {
     cd.innerHTML = '';
-    DOMAINES.concat(AUTRES_DOMAINES).forEach(function (d) {
+    const listeDomaines = window.__domainesEtendus ? DOMAINES.concat(AUTRES_DOMAINES) : DOMAINES;
+    listeDomaines.forEach(function (d) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'domaine-card';
@@ -202,6 +203,12 @@ function afficherAccueil() {
       });
       cd.appendChild(b);
     });
+    const plus = document.createElement('button');
+    plus.type = 'button';
+    plus.className = 'domaine-card domaine-plus';
+    plus.innerHTML = '<span class="domaine-icone">' + (window.__domainesEtendus ? '−' : '+') + '</span><span class="domaine-nom">' + (window.__domainesEtendus ? 'Moins de domaines' : 'Autres domaines') + '</span><span class="domaine-lien">' + (window.__domainesEtendus ? 'Masquer' : 'Voir les 8 autres →') + '</span>';
+    plus.addEventListener('click', function () { window.__domainesEtendus = !window.__domainesEtendus; afficherAccueil(); });
+    cd.appendChild(plus);
   }
   /* Missions à la une : les 3 premières, même carte que la vue Missions */
   const cm = document.getElementById('accueil-missions');

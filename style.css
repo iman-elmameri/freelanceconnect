@@ -1061,3 +1061,6 @@ input:focus,textarea:focus,select:focus{outline:2px solid #34d399;outline-offset
 #view-bienvenue .logo-badge{background:#059669;color:#fff}
 #view-bienvenue .logo-text{color:#064e3b}
 #view-bienvenue .logo-text span{color:#059669}
+
+.domaine-plus{border-style:dashed !important;align-items:center;text-align:center}
+.domaine-plus .domaine-icone{background:#059669;color:#fff;font-size:1.8rem;font-weight:800}
