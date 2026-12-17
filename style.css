@@ -1104,3 +1104,8 @@ body{background:#fff}
 
 .sb-section{color:#8FE388;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:18px 12px 8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
 .sb-section:first-child{border-top:none;padding-top:0;margin-top:4px}
+
+.profil-inline{margin-top:16px;background:#F2F7F2;border:1.5px solid #BFE3BF;border-radius:16px;padding:18px;color:#001E00}
+.profil-inline h5{font-size:1.05rem;margin-bottom:10px}
+.profil-inline p{margin:8px 0;line-height:1.5}
+.profil-inline ul{margin:6px 0 6px 20px;line-height:1.7}

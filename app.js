@@ -125,9 +125,9 @@ const missions = [
 
 /* ---------- Données : les freelances ---------- */
 const freelances = [
-  { id: 1, nom: 'Sara El Amrani', metier: 'Développeuse Web', note: 4.9, avis: 32, categorie: 'Développement web', tarif: 350, tags: ['React', 'Laravel', 'WordPress'], experiences: 'Développeuse web full-stack : création de sites vitrines WordPress, de boutiques e-commerce et d’applications web sur mesure (React, Laravel, MySQL). Plus de 30 projets réalisés pour des clients locaux et en ligne.' },
-  { id: 2, nom: 'Karim Haddad', metier: 'Designer', note: 4.8, avis: 21, categorie: 'Design graphique', tarif: 300, tags: ['Photoshop', 'Illustrator', 'Branding'], experiences: 'Designer graphique spécialisé en identité visuelle : logos, chartes graphiques et supports print et digitaux pour startups et PME.' },
-  { id: 3, nom: 'Lina Benali', metier: 'Développeuse', note: 4.8, avis: 18, categorie: 'Développement web', tarif: 320, tags: ['JavaScript', 'PHP', 'MySQL'], experiences: 'Développeuse web : sites dynamiques en JavaScript, PHP et MySQL, intégration d’API et optimisation des performances.' },
+  { id: 1, nom: 'Sara El Amrani', metier: 'Développeuse Web', note: 4.9, avis: 32, categorie: 'Développement web', tarif: 350, tags: ['React', 'Laravel', 'WordPress'], portfolio: ['Boutique e-commerce — React/Laravel','Site vitrine WordPress','Application de gestion'], experiences: 'Développeuse web full-stack : création de sites vitrines WordPress, de boutiques e-commerce et d’applications web sur mesure (React, Laravel, MySQL). Plus de 30 projets réalisés pour des clients locaux et en ligne.' },
+  { id: 2, nom: 'Karim Haddad', metier: 'Designer', note: 4.8, avis: 21, categorie: 'Design graphique', tarif: 300, tags: ['Photoshop', 'Illustrator', 'Branding'], portfolio: ['Logo startup','Charte graphique','Affiche événement'], experiences: 'Designer graphique spécialisé en identité visuelle : logos, chartes graphiques et supports print et digitaux pour startups et PME.' },
+  { id: 3, nom: 'Lina Benali', metier: 'Développeuse', note: 4.8, avis: 18, categorie: 'Développement web', tarif: 320, tags: ['JavaScript', 'PHP', 'MySQL'], portfolio: ['Site dynamique PHP/MySQL','Intégration API','Dashboard JavaScript'], experiences: 'Développeuse web : sites dynamiques en JavaScript, PHP et MySQL, intégration d’API et optimisation des performances.' },
   { id: 4, nom: 'Yasmine El Fassi', metier: 'Rédactrice', note: 4.8, avis: 27, categorie: 'Rédaction et traduction', tarif: 200, tags: ['Rédaction', 'SEO', 'Traduction'], experiences: 'Rédactrice et traductrice : articles de blog optimisés SEO, contenus web et traductions français, anglais et arabe.' },
   { id: 5, nom: 'Omar Benjelloun', metier: 'Monteur vidéo', note: 4.7, avis: 15, categorie: 'Montage vidéo', tarif: 280, tags: ['Premiere Pro', 'After Effects'], experiences: 'Monteur vidéo : vidéos promotionnelles, contenus pour les réseaux sociaux et motion design sous Premiere Pro et After Effects.' },
   { id: 6, nom: 'Salma Idrissi', metier: 'Community manager', note: 4.9, avis: 24, categorie: 'Community management', tarif: 220, tags: ['Instagram', 'TikTok', 'Contenu'], experiences: 'Community manager : gestion de pages Instagram et TikTok, calendriers de contenu et campagnes d’engagement.' }
@@ -863,7 +863,8 @@ function afficherCandidatures() {
       '<p class="desc"></p><span class="status"></span>' +
       '<div class="card-actions"><button class="btn btn-primary small" type="button">Accepter</button>' +
       '<button class="btn-refuse" type="button">Refuser</button>' +
-      '<button class="btn-voir-profil" type="button">Voir profil</button></div>';
+      '<button class="btn-voir-profil" type="button">Voir profil et travaux</button></div>' +
+      '<div class="profil-inline" hidden></div>';
     carte.querySelector('.avatar').textContent = initiales(cand.nom);
     carte.querySelector('h4').textContent = cand.nom;
     carte.querySelector('.client-line').textContent = cand.metier;
@@ -883,7 +884,23 @@ function afficherCandidatures() {
     const boutons = carte.querySelectorAll('.card-actions button');
     boutons[0].addEventListener('click', function () { cand.statut = 'Acceptée'; majBadge(); afficherToast('Candidature de ' + cand.nom + ' acceptée'); });
     boutons[1].addEventListener('click', function () { cand.statut = 'Refusée'; majBadge(); afficherToast('Candidature de ' + cand.nom + ' refusée'); });
-    boutons[2].addEventListener('click', function () { if (cand.freelanceId) ouvrirProfil(cand.freelanceId); });
+    boutons[2].addEventListener('click', function () {
+      const zone = carte.querySelector('.profil-inline');
+      const f = freelances.find(function (x) { return x.id === cand.freelanceId; }) || {};
+      if (zone.hidden) {
+        zone.innerHTML = '<h5>Profil et travaux de ' + cand.nom + '</h5>' +
+          '<p><strong>Compétences :</strong> ' + (cand.tags || []).join(', ') + '</p>' +
+          '<p><strong>Expérience :</strong> ' + (f.experiences || '') + '</p>' +
+          '<p><strong>Portfolio (travaux) :</strong></p><ul>' +
+          (f.portfolio || []).map(function (t) { return '<li>✓ ' + t + '</li>'; }).join('') + '</ul>' +
+          '<p><strong>Note :</strong> ★ ' + String(cand.note || '').replace('.', ',') + (f.avis ? ' (' + f.avis + ' avis)' : '') + ' • <strong>Tarif :</strong> ' + (f.tarif || '') + ' €/jour</p>';
+        zone.hidden = false;
+        boutons[2].textContent = 'Masquer le profil';
+      } else {
+        zone.hidden = true;
+        boutons[2].textContent = 'Voir profil et travaux';
+      }
+    });
     conteneur.appendChild(carte);
   });
 }
