@@ -1109,3 +1109,11 @@ body{background:#fff}
 .profil-inline h5{font-size:1.05rem;margin-bottom:10px}
 .profil-inline p{margin:8px 0;line-height:1.5}
 .profil-inline ul{margin:6px 0 6px 20px;line-height:1.7}
+
+.processus{background:#F2F7F2;border:1.5px solid #BFE3BF;border-radius:20px;padding:22px;margin:18px 0}
+.processus h3{color:#001E00;margin-bottom:16px}
+.processus-etapes{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.processus-etapes li{background:#fff;border:1.5px solid #D5E0D5;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.processus-etapes strong{color:#0E7A00}
+.processus-etapes span{color:#3D4A3D;font-size:.92rem;line-height:1.4}
+.processus-droits{margin-top:16px;font-weight:700;color:#001E00}
